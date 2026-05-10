@@ -1,0 +1,10 @@
+flask==3.1.1
+requests==2.32.3
+beautifulsoup4==4.13.4
+lxml==5.3.1
+google-auth
+google-auth-oauthlib
+google-api-python-client
+# Optional but recommended — people_enrichment falls back to regex+socket if missing.
+email-validator>=2.0.0
+dnspython>=2.4.0

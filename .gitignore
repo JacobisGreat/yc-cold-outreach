@@ -1,0 +1,42 @@
+# Secrets
+.env
+.env.*
+!.env.example
+client_secret.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pycache/
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+
+# User-generated data (scan history, scraped contact info, OAuth tokens)
+data/custom_companies.json
+data/custom_companies.json.*
+data/company_intel.json
+data/osint_runs/
+data/user_profile.json
+data/github_repo_analysis_*.json
+data/personalization_*.json
+token.json
+*.session
+
+# Vendored third-party OSINT tools (use the setup script to clone these)
+tools/linkedin2username/
+tools/theHarvester/
+tools/whatweb/
+
+# Unrelated stub dir from prior project
+Combinator/

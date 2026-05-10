@@ -1,0 +1,15 @@
+Hi {name}!
+
+I'm {your_name} and I build {your_focus_areas}.
+
+I've built things like {projects}.
+
+I'm really interested in {topics}, which is why {company} stood out to me.
+
+Would it be possible to join {company} as an engineering intern?
+
+Regards,
+{your_name}
+
+LinkedIn: linkedin({your_linkedin_url})
+GitHub: github({your_github_url})

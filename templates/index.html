@@ -1,0 +1,3891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outreach Machine — internship dossier &amp; recon</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff6b2b'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%231a0a02'>io</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #050507;
+            --surface: #0d0d10;
+            --surface-2: #141418;
+            --surface-3: #1c1c22;
+            --border: #2a2a2e;
+            --border-hover: #3a3a3e;
+            --hairline: rgba(255,255,255,0.06);
+            --hairline-strong: rgba(255,255,255,0.12);
+            --hairline-vivid: rgba(255,255,255,0.2);
+            --inner-glow: inset 0 1px 0 rgba(255,255,255,0.07);
+            --text: #f0f0f3;
+            --text-dim: #8a8aa0;
+            --text-muted: #5a5a6c;
+            --accent: #ff6b2b;
+            --accent-dim: #ff6b2b33;
+            --accent-hover: #ff8548;
+            --green: #22c55e;
+            --green-dim: #22c55e22;
+            --blue: #3b82f6;
+            --blue-dim: #3b82f620;
+            --yellow: #eab308;
+            --red: #ef4444;
+            --purple: #a855f7;
+            --radius-sm: 0.5rem;
+            --radius-md: 0.85rem;
+            --radius-lg: 1.25rem;
+            --radius-xl: 1.75rem;
+            --radius-2xl: 2.25rem;
+            --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+            --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+            --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+            --shadow-soft: 0 1px 2px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.25);
+            --shadow-floating: 0 1px 1px rgba(0,0,0,0.18), 0 24px 64px -16px rgba(0,0,0,0.55);
+            --font-display: 'Geist', 'Outfit', sans-serif;
+            --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+            --font-serif: 'Instrument Serif', 'PP Editorial New', serif;
+        }
+
+        body {
+            font-family: var(--font-display);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-feature-settings: 'ss01', 'cv01', 'cv11';
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* —— Reusable design primitives (Ethereal Glass) ——————————————— */
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+        .eyebrow .dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        .bezel {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            border-radius: var(--radius-xl);
+            padding: 6px;
+            box-shadow: var(--shadow-floating);
+        }
+        .bezel-core {
+            background: var(--surface);
+            border-radius: calc(var(--radius-xl) - 6px);
+            box-shadow: var(--inner-glow);
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+        .bezel-core::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(120% 80% at 0% 0%, rgba(255,107,43,0.06), transparent 50%);
+            pointer-events: none;
+        }
+
+        @keyframes spin-smooth { to { transform: rotate(360deg); } }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.6; }
+            70% { transform: scale(1.7); opacity: 0; }
+            100% { opacity: 0; }
+        }
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+            to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+        }
+
+        .grain {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .glow-orb {
+            position: fixed;
+            width: 720px;
+            height: 720px;
+            border-radius: 50%;
+            filter: blur(180px);
+            opacity: 0.09;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-orb.orange { background: var(--accent); top: -260px; right: -160px; }
+        .glow-orb.blue { background: #6366f1; bottom: -260px; left: -160px; opacity: 0.06; }
+        .glow-orb.purple {
+            background: #a855f7;
+            top: 40%; left: 30%;
+            width: 480px; height: 480px;
+            opacity: 0.04;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(5,5,7,0.85), rgba(5,5,7,0.55) 70%, rgba(5,5,7,0));
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 18px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 17px;
+            letter-spacing: -0.025em;
+            white-space: nowrap;
+            color: var(--text);
+        }
+        .logo .logo-serif {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-dim);
+            font-size: 18px;
+            margin-left: -3px;
+        }
+
+        .logo-mark {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #ff6b2b 0%, #ff8548 100%);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: #1a0a02;
+            letter-spacing: -0.02em;
+            box-shadow: 0 0 0 1px rgba(255,107,43,0.3), 0 8px 24px -8px rgba(255,107,43,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
+            position: relative;
+        }
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            border-radius: 8px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 60%);
+            pointer-events: none;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+            box-shadow: var(--inner-glow);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.02em;
+            font-variant-numeric: tabular-nums;
+            transition: background 400ms var(--ease-spring);
+        }
+        .stat-item:hover { background: rgba(255,255,255,0.04); }
+        .stat-item span:last-child {
+            color: var(--text-muted);
+            font-size: 10.5px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            color: var(--text);
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .stat-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            position: relative;
+        }
+        .stat-dot::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: inherit;
+            filter: blur(4px);
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        .stat-dot.orange { background: var(--accent); box-shadow: 0 0 8px rgba(255,107,43,0.6); }
+        .stat-dot.green { background: var(--green); box-shadow: 0 0 8px rgba(34,197,94,0.5); }
+        .stat-dot.blue { background: var(--blue); box-shadow: 0 0 8px rgba(59,130,246,0.5); }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .btn-google {
+            background: rgba(255,255,255,0.95);
+            color: #111;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 999px;
+            padding: 7px 14px 7px 8px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+            font-family: var(--font-display);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 400ms var(--ease-spring), background 400ms var(--ease-spring);
+            text-decoration: none;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 14px -6px rgba(0,0,0,0.4);
+        }
+        .btn-google:hover { background: #fff; transform: translateY(-1px); }
+        .btn-google:active { transform: scale(0.97); }
+        .btn-google svg {
+            width: 22px;
+            height: 22px;
+            background: #fff;
+            border-radius: 999px;
+            padding: 3px;
+            box-sizing: border-box;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34,197,94,0.08);
+            border: 1px solid rgba(34,197,94,0.25);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 11.5px;
+            font-family: var(--font-mono);
+            color: #6ee7a3;
+            letter-spacing: 0.01em;
+        }
+
+        .user-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 8px rgba(34,197,94,0.7);
+        }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            color: var(--text-muted);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-family: var(--font-display);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 400ms var(--ease-spring);
+        }
+        .btn-logout:hover { border-color: rgba(239,68,68,0.4); color: #ff8b8b; background: rgba(239,68,68,0.06); }
+        .btn-logout:active { transform: scale(0.97); }
+
+        .btn-send.gmail {
+            background: linear-gradient(180deg, #5a95f5 0%, #4285f4 100%);
+            color: #fff;
+            box-shadow: 0 0 0 1px rgba(66,133,244,0.5), 0 6px 18px -8px rgba(66,133,244,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+        .btn-send.gmail:hover { transform: translateY(-1px); }
+
+        .sending-spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(0,0,0,0.2);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.5s linear infinite;
+            display: inline-block;
+        }
+
+        .main-layout {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 32px 64px;
+            display: grid;
+            grid-template-columns: 1fr 440px;
+            gap: 28px;
+            min-height: calc(100vh - 70px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .panel {
+            background: linear-gradient(180deg, rgba(20,20,28,0.6) 0%, rgba(13,13,16,0.85) 100%);
+            border: 1px solid var(--hairline);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset,
+                        0 30px 60px -30px rgba(0,0,0,0.6),
+                        0 0 0 1px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        .panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(80% 60% at 50% 0%, rgba(255,107,43,0.04), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .panel > * { position: relative; z-index: 1; }
+
+        .panel-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--hairline);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .panel-title {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 8px;
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--hairline);
+            flex-wrap: wrap;
+        }
+
+        input, select, textarea {
+            font-family: var(--font-display);
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 300ms var(--ease-spring),
+                        box-shadow 300ms var(--ease-spring),
+                        background 300ms var(--ease-spring);
+            box-shadow: var(--inner-glow);
+        }
+        input::placeholder, textarea::placeholder { color: var(--text-muted); }
+
+        input:hover, select:hover, textarea:hover {
+            border-color: var(--hairline-strong);
+            background: rgba(255,255,255,0.04);
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: rgba(255,107,43,0.6);
+            background: rgba(255,107,43,0.025);
+            box-shadow: 0 0 0 4px rgba(255,107,43,0.12), var(--inner-glow);
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-select {
+            min-width: 140px;
+        }
+
+        .btn {
+            font-family: var(--font-display);
+            border: none;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+            cursor: pointer;
+            transition: transform 400ms var(--ease-spring),
+                        background 400ms var(--ease-spring),
+                        border-color 400ms var(--ease-spring),
+                        color 400ms var(--ease-spring),
+                        box-shadow 400ms var(--ease-spring);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            position: relative;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #ff7a3e 0%, var(--accent) 100%);
+            color: #1a0a02;
+            font-weight: 600;
+            box-shadow: 0 0 0 1px rgba(255,107,43,0.5),
+                        0 8px 22px -10px rgba(255,107,43,0.7),
+                        inset 0 1px 0 rgba(255,255,255,0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 0 1px rgba(255,107,43,0.6),
+                        0 12px 28px -10px rgba(255,107,43,0.8),
+                        inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+        .btn-primary:active { transform: scale(0.97) translateY(0); }
+
+        .btn-ghost {
+            background: rgba(255,255,255,0.025);
+            color: var(--text-dim);
+            border: 1px solid var(--hairline);
+            box-shadow: var(--inner-glow);
+        }
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: var(--hairline-strong);
+            color: var(--text);
+        }
+
+        .btn-send {
+            background: linear-gradient(180deg, #2cd665 0%, var(--green) 100%);
+            color: #042512;
+            font-weight: 600;
+            padding: 7px 14px;
+            font-size: 12px;
+            border-radius: 8px;
+            box-shadow: 0 0 0 1px rgba(34,197,94,0.5),
+                        0 6px 18px -8px rgba(34,197,94,0.6),
+                        inset 0 1px 0 rgba(255,255,255,0.22);
+        }
+        .btn-send:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 0 1px rgba(34,197,94,0.6),
+                        0 10px 24px -8px rgba(34,197,94,0.7),
+                        inset 0 1px 0 rgba(255,255,255,0.28);
+        }
+        .btn-send:active { transform: scale(0.97) translateY(0); }
+        .btn-send:disabled, .btn-send[disabled] {
+            background: rgba(255,255,255,0.03);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+            filter: none;
+            border: 1px solid var(--hairline);
+            box-shadow: none;
+            opacity: 1;
+        }
+        .btn-send:disabled:hover, .btn-send[disabled]:hover {
+            background: rgba(255,255,255,0.03);
+            color: var(--text-muted);
+            transform: none;
+            filter: none;
+            box-shadow: none;
+        }
+
+        .btn-tiny {
+            padding: 5px 11px;
+            font-size: 11px;
+            border-radius: 7px;
+        }
+
+        .company-list {
+            overflow-y: auto;
+            max-height: calc(100vh - 260px);
+            scrollbar-width: thin;
+            scrollbar-color: var(--surface-3) transparent;
+        }
+
+        .company-card {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--hairline);
+            cursor: pointer;
+            transition: background 400ms var(--ease-spring),
+                        transform 400ms var(--ease-spring);
+            position: relative;
+        }
+        .company-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 10%; bottom: 10%;
+            width: 2px;
+            background: var(--accent);
+            border-radius: 0 2px 2px 0;
+            box-shadow: 0 0 12px var(--accent);
+            opacity: 0;
+            transform: scaleY(0.5);
+            transition: opacity 400ms var(--ease-spring), transform 400ms var(--ease-spring);
+        }
+        .company-card:hover {
+            background: rgba(255,255,255,0.025);
+        }
+        .company-card.active {
+            background: linear-gradient(90deg, rgba(255,107,43,0.07) 0%, rgba(255,107,43,0.02) 60%, transparent 100%);
+        }
+        .company-card.active::before { opacity: 1; transform: scaleY(1); }
+
+        .company-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 8px;
+        }
+
+        .company-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: var(--surface-3);
+            flex-shrink: 0;
+            object-fit: cover;
+            box-shadow: 0 0 0 1px var(--hairline), inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+
+        .company-info { flex: 1; min-width: 0; }
+
+        .company-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 14.5px;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 9.5px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+            border: 1px solid var(--hairline);
+        }
+
+        .badge-hiring { background: rgba(34,197,94,0.08); color: #6ee7a3; border-color: rgba(34,197,94,0.25); }
+        .badge-batch { background: rgba(255,255,255,0.025); color: var(--text-dim); border-color: var(--hairline); }
+
+        .company-oneliner {
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            color: var(--text-dim);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 3px;
+            letter-spacing: -0.005em;
+        }
+
+        .company-meta {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .company-tag {
+            font-size: 10px;
+            font-family: var(--font-mono);
+            color: var(--text-dim);
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            padding: 3px 9px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            transition: border-color 300ms var(--ease-spring), color 300ms var(--ease-spring);
+        }
+        .company-tag:hover { border-color: var(--hairline-strong); color: var(--text); }
+
+        .founder-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            margin-bottom: 6px;
+            transition: border-color 300ms var(--ease-spring), background 300ms var(--ease-spring);
+        }
+        .founder-row:hover { border-color: var(--hairline-strong); background: rgba(255,255,255,0.04); }
+
+        .founder-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .founder-name {
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 13px;
+            letter-spacing: -0.01em;
+        }
+
+        .founder-email {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            margin-top: 3px;
+            letter-spacing: -0.005em;
+        }
+
+        .founder-title {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: var(--font-display);
+        }
+
+        .founder-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .right-panel {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+            max-height: calc(100vh - 100px);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--surface-3) transparent;
+        }
+
+        .template-area {
+            padding: 16px 20px;
+            flex: 1;
+        }
+
+        .template-area textarea {
+            width: 100%;
+            min-height: 200px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .template-vars {
+            margin-top: 12px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .var-tag {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            background: rgba(255,107,43,0.08);
+            color: var(--accent);
+            border: 1px solid rgba(255,107,43,0.25);
+            padding: 3px 9px;
+            border-radius: 999px;
+            cursor: default;
+            letter-spacing: 0.01em;
+            transition: all 400ms var(--ease-spring);
+        }
+        .var-tag:hover { background: rgba(255,107,43,0.14); border-color: rgba(255,107,43,0.45); }
+
+        .subject-input {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .preview-section {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            min-height: 180px;
+            overflow-y: auto;
+        }
+
+        .preview-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .preview-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .preview-label::before {
+            content: '';
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .preview-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            letter-spacing: 0.04em;
+            border: 1px solid var(--hairline);
+            background: rgba(255,255,255,0.025);
+            color: var(--text-dim);
+            white-space: nowrap;
+        }
+        .preview-status-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #f0a020;
+            box-shadow: 0 0 8px rgba(240,160,32,0.6);
+        }
+        .preview-status[data-state="saved"] {
+            color: #6dd58c;
+            border-color: rgba(109,213,140,0.35);
+            background: rgba(109,213,140,0.08);
+        }
+        .preview-status[data-state="saved"] .preview-status-dot {
+            background: #6dd58c;
+            box-shadow: 0 0 10px rgba(109,213,140,0.7);
+        }
+        .preview-status[data-state="dirty"] {
+            color: #ffb84a;
+            border-color: rgba(255,184,74,0.35);
+            background: rgba(255,184,74,0.08);
+        }
+        .preview-status[data-state="dirty"] .preview-status-dot {
+            background: #ffb84a;
+            box-shadow: 0 0 10px rgba(255,184,74,0.7);
+            animation: pulse-dot 1.4s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+
+        .preview-actions {
+            margin-left: auto;
+            display: inline-flex;
+            gap: 6px;
+        }
+        .preview-save-btn {
+            background: var(--accent);
+            color: #000;
+            border: 1px solid var(--accent);
+            font-weight: 600;
+        }
+        .preview-save-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .preview-target {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            margin-bottom: 8px;
+        }
+        .preview-target strong {
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .preview-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .preview-tabs:empty { display: none; }
+        .preview-tab {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--hairline);
+            background: rgba(255,255,255,0.02);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .preview-tab:hover { color: var(--text); }
+        .preview-tab.active {
+            color: var(--text);
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.04);
+        }
+        .preview-tab-saved-mark {
+            color: #6dd58c;
+            font-size: 10px;
+        }
+
+        .preview-text {
+            font-size: 12.5px;
+            line-height: 1.75;
+            color: var(--text-dim);
+            white-space: pre-wrap;
+            font-family: var(--font-mono);
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            padding: 14px 16px;
+            border-radius: 12px;
+            letter-spacing: -0.005em;
+            box-shadow: var(--inner-glow);
+            width: 100%;
+            min-height: 220px;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .preview-text:focus {
+            border-color: var(--accent);
+        }
+        .preview-text[data-state="saved"] {
+            border-color: rgba(109,213,140,0.35);
+            background: rgba(109,213,140,0.04);
+        }
+        .preview-text[data-state="dirty"] {
+            border-color: rgba(255,184,74,0.35);
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .page-info {
+            font-size: 11px;
+            color: var(--text-dim);
+            font-family: var(--font-mono);
+            letter-spacing: 0.04em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .empty-state {
+            padding: 80px 24px;
+            text-align: center;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .empty-state h3 {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--text-dim);
+            letter-spacing: -0.01em;
+            text-wrap: balance;
+        }
+
+        .empty-state p {
+            font-family: var(--font-display);
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            max-width: 38ch;
+            text-wrap: pretty;
+        }
+
+        .scrape-banner {
+            padding: 14px 22px;
+            background: linear-gradient(90deg, rgba(255,107,43,0.08), rgba(255,107,43,0.02));
+            border-bottom: 1px solid rgba(255,107,43,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .scrape-banner p {
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            color: #ffa37a;
+            letter-spacing: -0.005em;
+        }
+
+        .sent-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .loading-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: linear-gradient(180deg, rgba(28,28,34,0.95), rgba(13,13,16,0.98));
+            border: 1px solid var(--hairline-strong);
+            border-radius: 14px;
+            padding: 14px 20px;
+            font-size: 13px;
+            font-family: var(--font-display);
+            letter-spacing: -0.005em;
+            color: var(--text);
+            z-index: 10000;
+            transform: translateY(80px) scale(0.97);
+            opacity: 0;
+            backdrop-filter: blur(20px);
+            transition: transform 600ms var(--ease-spring), opacity 600ms var(--ease-spring);
+            max-width: 400px;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.4),
+                        0 30px 60px -20px rgba(0,0,0,0.6),
+                        inset 0 1px 0 rgba(255,255,255,0.06);
+        }
+        .toast.show { transform: translateY(0) scale(1); opacity: 1; }
+        .toast.success { border-color: rgba(34,197,94,0.4); box-shadow: 0 0 0 1px rgba(34,197,94,0.2), 0 30px 60px -20px rgba(0,0,0,0.6), 0 0 24px -8px rgba(34,197,94,0.4), inset 0 1px 0 rgba(255,255,255,0.06); }
+        .toast.error { border-color: rgba(239,68,68,0.4); box-shadow: 0 0 0 1px rgba(239,68,68,0.2), 0 30px 60px -20px rgba(0,0,0,0.6), 0 0 24px -8px rgba(239,68,68,0.4), inset 0 1px 0 rgba(255,255,255,0.06); }
+
+        .detail-section {
+            padding: 16px 20px;
+        }
+
+        .detail-section h4 {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .detail-section h4::before {
+            content: '';
+            width: 4px; height: 4px; border-radius: 50%;
+            background: var(--text-muted);
+        }
+
+        .detail-desc {
+            font-size: 13px;
+            color: var(--text-dim);
+            line-height: 1.6;
+            max-height: 80px;
+            overflow-y: auto;
+        }
+
+        .tag-list {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .bulk-actions {
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .batch-select {
+            position: relative;
+        }
+        .batch-btn {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 140px;
+            font-family: var(--font-display);
+            transition: all 400ms var(--ease-spring);
+            box-shadow: var(--inner-glow);
+        }
+        .batch-btn:hover { border-color: var(--hairline-strong); background: rgba(255,255,255,0.04); }
+        .batch-btn.active { border-color: rgba(255,107,43,0.4); color: var(--accent); background: rgba(255,107,43,0.04); }
+        .batch-dropdown {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            background: linear-gradient(180deg, rgba(28,28,34,0.95), rgba(13,13,16,0.98));
+            border: 1px solid var(--hairline-strong);
+            border-radius: 12px;
+            padding: 6px;
+            z-index: 200;
+            min-width: 200px;
+            max-height: 320px;
+            overflow-y: auto;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.4),
+                        0 24px 48px -12px rgba(0,0,0,0.6),
+                        inset 0 1px 0 rgba(255,255,255,0.05);
+            scrollbar-width: thin;
+            scrollbar-color: var(--hairline-strong) transparent;
+        }
+        .batch-option {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 12.5px;
+            color: var(--text);
+            user-select: none;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            letter-spacing: -0.005em;
+            transition: background 300ms var(--ease-spring);
+        }
+        .batch-option:hover { background: rgba(255,255,255,0.04); }
+        .batch-option.selected { color: var(--accent); background: rgba(255,107,43,0.06); }
+        .batch-option input[type="checkbox"] {
+            width: 13px;
+            height: 13px;
+            accent-color: var(--accent);
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+        .btn-email-all {
+            background: rgba(255,107,43,0.08);
+            border: 1px solid rgba(255,107,43,0.3);
+            color: var(--accent);
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: var(--font-display);
+            letter-spacing: -0.005em;
+            white-space: nowrap;
+            transition: all 400ms var(--ease-spring);
+            flex-shrink: 0;
+        }
+        .btn-email-all:hover { background: rgba(255,107,43,0.15); border-color: rgba(255,107,43,0.5); }
+        .btn-email-all:active { transform: scale(0.97); }
+        .btn-email-all:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            padding: 14px 22px 0;
+            border-bottom: 1px solid var(--hairline);
+            position: relative;
+        }
+        .tab {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+            padding: 11px 16px 13px;
+            cursor: pointer;
+            position: relative;
+            margin-bottom: -1px;
+            transition: color 400ms var(--ease-spring);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab::after {
+            content: '';
+            position: absolute;
+            left: 16px; right: 16px;
+            bottom: -1px;
+            height: 1.5px;
+            background: var(--accent);
+            border-radius: 1px;
+            box-shadow: 0 0 10px var(--accent);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 500ms var(--ease-spring);
+        }
+        .tab:hover { color: var(--text-dim); }
+        .tab.active { color: var(--text); }
+        .tab.active::after { transform: scaleX(1); }
+        .tab-count {
+            font-size: 10px;
+            font-family: var(--font-mono);
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--hairline);
+            color: var(--text-muted);
+            padding: 1px 7px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            font-variant-numeric: tabular-nums;
+            transition: all 400ms var(--ease-spring);
+        }
+        .tab.active .tab-count {
+            background: rgba(255,107,43,0.08);
+            border-color: rgba(255,107,43,0.3);
+            color: var(--accent);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5,5,7,0.65);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            z-index: 9998;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+        }
+        .modal-backdrop.show { display: flex; animation: fade-up 400ms var(--ease-spring) both; }
+        .modal {
+            background: linear-gradient(180deg, rgba(28,28,34,0.9) 0%, rgba(13,13,16,0.95) 100%);
+            border: 1px solid var(--hairline-strong);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.5),
+                        0 50px 100px -20px rgba(0,0,0,0.7),
+                        0 30px 60px -30px rgba(0,0,0,0.5),
+                        inset 0 1px 0 rgba(255,255,255,0.06);
+            animation: modal-pop 500ms var(--ease-spring) both;
+        }
+        @keyframes modal-pop {
+            from { opacity: 0; transform: translateY(20px) scale(0.97); filter: blur(6px); }
+            to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--hairline);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-title {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 17px;
+            letter-spacing: -0.025em;
+            color: var(--text);
+        }
+        .modal-close {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+            line-height: 1;
+            width: 30px; height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            transition: all 400ms var(--ease-spring);
+        }
+        .modal-close:hover { color: var(--text); background: rgba(255,255,255,0.06); border-color: var(--hairline-strong); }
+        .modal-close:active { transform: scale(0.92); }
+        .modal-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+        .modal-body label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: block;
+        }
+        .modal-body input, .modal-body textarea {
+            width: 100%;
+        }
+        .modal-body textarea { min-height: 60px; resize: vertical; }
+        .founder-edit-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .founder-edit-row input { padding: 6px 10px; font-size: 12px; }
+        .founder-remove {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            color: var(--text-muted);
+            border-radius: 9px;
+            padding: 0 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 300ms var(--ease-spring);
+        }
+        .founder-remove:hover { border-color: rgba(239,68,68,0.4); color: #ff8b8b; background: rgba(239,68,68,0.06); }
+        .founder-remove:active { transform: scale(0.94); }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--hairline);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .add-founder-btn {
+            background: rgba(255,255,255,0.025);
+            border: 1px dashed var(--hairline-strong);
+            color: var(--text-dim);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 11.5px;
+            cursor: pointer;
+            font-family: var(--font-display);
+            align-self: flex-start;
+            letter-spacing: -0.005em;
+            transition: all 400ms var(--ease-spring);
+        }
+        .add-founder-btn:hover { border-color: rgba(255,107,43,0.4); color: var(--accent); background: rgba(255,107,43,0.04); }
+        .add-founder-btn:active { transform: scale(0.97); }
+
+        .hunter-results {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            padding: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            box-shadow: var(--inner-glow);
+        }
+        .hunter-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: background 300ms var(--ease-spring);
+        }
+        .hunter-row:hover { background: rgba(255,255,255,0.05); }
+        .hunter-row.added { opacity: 0.5; }
+        .hunter-check {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--accent);
+            flex-shrink: 0;
+        }
+        .hunter-info { flex: 1; min-width: 0; }
+        .hunter-name {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        .hunter-meta {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.01em;
+        }
+        .hunter-conf {
+            font-size: 9.5px;
+            font-family: var(--font-mono);
+            background: rgba(34,197,94,0.08);
+            color: #6ee7a3;
+            border: 1px solid rgba(34,197,94,0.3);
+            padding: 3px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.06em;
+        }
+        .hunter-conf.low { background: rgba(234,179,8,0.08); color: #fbd24f; border-color: rgba(234,179,8,0.3); }
+        .hunter-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 6px 2px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.04em;
+        }
+        .my-empty {
+            padding: 96px 24px;
+            text-align: center;
+        }
+        .my-empty h3 {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 26px;
+            font-weight: 400;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+            text-wrap: balance;
+        }
+        .my-empty p {
+            font-family: var(--font-display);
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0 auto 24px;
+            line-height: 1.7;
+            max-width: 42ch;
+            text-wrap: pretty;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 4px;
+            margin-left: auto;
+        }
+        .icon-btn {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            color: var(--text-muted);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 11px;
+            cursor: pointer;
+            font-family: var(--font-display);
+            transition: all 400ms var(--ease-spring);
+        }
+        .icon-btn:hover { border-color: var(--hairline-strong); color: var(--text); background: rgba(255,255,255,0.05); }
+        .icon-btn:active { transform: scale(0.94); }
+        .icon-btn.danger:hover { border-color: rgba(239,68,68,0.4); color: #ff8b8b; background: rgba(239,68,68,0.06); }
+
+        /* ---- Profile button + modal ---- */
+        .btn-profile {
+            font-family: var(--font-display);
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            color: var(--text-dim);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 400ms var(--ease-spring);
+            box-shadow: var(--inner-glow);
+        }
+        .btn-profile:hover { border-color: rgba(255,107,43,0.4); color: var(--accent); background: rgba(255,107,43,0.04); }
+        .btn-profile:active { transform: scale(0.97); }
+        .btn-profile.set { border-color: rgba(34,197,94,0.3); color: #6ee7a3; background: rgba(34,197,94,0.06); }
+
+        .pf-project-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 8px;
+            align-items: start;
+            padding: 8px 10px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .pf-project-row input[type="checkbox"] {
+            width: 14px; height: 14px; accent-color: var(--accent);
+            margin-top: 4px;
+        }
+        .pf-project-row .pf-name {
+            font-size: 12px; font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 4px;
+        }
+        .pf-project-row .pf-desc-input {
+            width: 100%; font-size: 12px; padding: 4px 8px;
+        }
+        .pf-project-row .pf-meta {
+            font-size: 10px; color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            white-space: nowrap;
+        }
+        .pf-frameworks {
+            display: flex; flex-wrap: wrap; gap: 4px;
+            margin-top: 6px;
+        }
+        .pf-fw-tag {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            background: var(--blue-dim);
+            border: 1px solid var(--blue);
+            color: var(--blue);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .pf-projects-scroll {
+            max-height: 360px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-right: 4px;
+        }
+        .pf-projects-scroll::-webkit-scrollbar { width: 6px; }
+        .pf-projects-scroll::-webkit-scrollbar-thumb {
+            background: var(--border-hover); border-radius: 3px;
+        }
+        .pf-repos-count {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 6px;
+        }
+
+        /* ---- Leader enrichment cards ---- */
+        .leaders-section { padding: 18px 22px; border-top: 1px solid var(--hairline); }
+        .leaders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .leaders-header h4 {
+            font-family: var(--font-mono);
+            font-size: 10px; font-weight: 500; text-transform: uppercase;
+            letter-spacing: 0.22em; color: var(--text-muted);
+        }
+        .btn-enrich {
+            background: rgba(59,130,246,0.08);
+            border: 1px solid rgba(59,130,246,0.3);
+            color: #93c5fd;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+            cursor: pointer;
+            font-family: var(--font-display);
+            transition: all 400ms var(--ease-spring);
+        }
+        .btn-enrich:hover { background: rgba(59,130,246,0.14); border-color: rgba(59,130,246,0.5); color: #bfdbfe; }
+        .btn-enrich:active { transform: scale(0.97); }
+        .btn-enrich:disabled { opacity: 0.6; cursor: progress; }
+        .btn-enrich-card {
+            background: rgba(59,130,246,0.06);
+            border: 1px solid rgba(59,130,246,0.25);
+            color: #93c5fd;
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: var(--font-display);
+            white-space: nowrap;
+            transition: all 400ms var(--ease-spring);
+        }
+        .btn-enrich-card:hover { background: rgba(59,130,246,0.14); border-color: rgba(59,130,246,0.5); color: #bfdbfe; }
+        .btn-enrich-card:active { transform: scale(0.97); }
+
+        /* ---- OSINT Reconnaissance Panel (Ethereal Glass) ---- */
+
+        .osint-panel {
+            margin: 18px 20px 20px;
+            animation: fade-up 700ms var(--ease-spring) both;
+        }
+        .osint-panel-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+        .osint-panel-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-top: 8px;
+        }
+        .osint-panel-title em {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            color: var(--text-dim);
+        }
+        .osint-meta {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-align: right;
+            line-height: 1.6;
+        }
+        .osint-meta b { color: var(--text-dim); font-weight: 500; }
+
+        .osint-counts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .osint-count {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            text-align: left;
+            transition: all 600ms var(--ease-spring);
+        }
+        .osint-count .label {
+            font-family: var(--font-mono);
+            font-size: 9.5px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .osint-count .value {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+        .osint-count.ok .value { color: #6ee7a3; }
+        .osint-count.skip .value { color: var(--text-dim); }
+        .osint-count.err .value { color: #ff8b8b; }
+
+        .osint-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .osint-row {
+            display: grid;
+            grid-template-columns: 28px 1fr auto;
+            align-items: center;
+            gap: 14px;
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(255,255,255,0.015);
+            border: 1px solid transparent;
+            transition: all 500ms var(--ease-spring);
+            position: relative;
+        }
+        .osint-row:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: var(--hairline);
+        }
+        .osint-row.is-running {
+            background: rgba(255,107,43,0.05);
+            border-color: rgba(255,107,43,0.2);
+        }
+        .osint-row.is-ok { border-color: rgba(34,197,94,0.12); }
+        .osint-row.is-warn { border-color: rgba(234,179,8,0.15); }
+        .osint-row.is-error { border-color: rgba(239,68,68,0.18); }
+        .osint-row.is-skipped { opacity: 0.55; }
+
+        .osint-icon {
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: var(--text-muted);
+            transition: color 400ms var(--ease-spring);
+        }
+        .osint-icon svg {
+            width: 100%; height: 100%;
+            stroke-width: 1.4;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .osint-row.is-running .osint-icon { color: var(--accent); }
+        .osint-row.is-running .osint-icon svg {
+            animation: spin-smooth 1.4s linear infinite;
+        }
+        .osint-row.is-running .osint-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            border: 1px solid var(--accent);
+            animation: pulse-ring 1.6s var(--ease-out-quart) infinite;
+        }
+        .osint-row.is-ok .osint-icon { color: #6ee7a3; }
+        .osint-row.is-warn .osint-icon { color: #fbd24f; }
+        .osint-row.is-error .osint-icon { color: #ff8b8b; }
+        .osint-row.is-skipped .osint-icon { color: var(--text-muted); }
+
+        .osint-name-block {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        .osint-tool-name {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            color: var(--text);
+        }
+        .osint-tool-desc {
+            font-family: var(--font-display);
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.005em;
+        }
+
+        .osint-pill {
+            font-family: var(--font-mono);
+            font-size: 9.5px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--hairline);
+            background: rgba(255,255,255,0.02);
+            color: var(--text-dim);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+            transition: all 400ms var(--ease-spring);
+        }
+        .osint-row.is-running .osint-pill {
+            color: var(--accent);
+            border-color: rgba(255,107,43,0.4);
+            background: rgba(255,107,43,0.08);
+        }
+        .osint-row.is-ok .osint-pill {
+            color: #6ee7a3; border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.06);
+        }
+        .osint-row.is-warn .osint-pill {
+            color: #fbd24f; border-color: rgba(234,179,8,0.3); background: rgba(234,179,8,0.06);
+        }
+        .osint-row.is-error .osint-pill {
+            color: #ff8b8b; border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.06);
+        }
+
+        /* High-end pill button — used for OSINT scan launcher */
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 8px 8px 16px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--hairline);
+            color: var(--text);
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+            cursor: pointer;
+            transition: transform 400ms var(--ease-spring), background 400ms var(--ease-spring), border-color 400ms var(--ease-spring);
+        }
+        .btn-pill:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: var(--hairline-strong);
+        }
+        .btn-pill:active { transform: scale(0.97); }
+        .btn-pill:disabled { opacity: 0.5; cursor: progress; }
+        .btn-pill .btn-pill-icon {
+            width: 24px; height: 24px;
+            display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 999px;
+            background: rgba(255,107,43,0.15);
+            color: var(--accent);
+            transition: transform 500ms var(--ease-spring), background 500ms var(--ease-spring);
+        }
+        .btn-pill:hover .btn-pill-icon {
+            transform: translate(2px, -1px) scale(1.05);
+            background: rgba(255,107,43,0.25);
+        }
+        .btn-pill .btn-pill-icon svg {
+            width: 12px; height: 12px;
+            stroke: currentColor; fill: none; stroke-width: 1.6;
+            stroke-linecap: round; stroke-linejoin: round;
+        }
+        .btn-pill.is-loading .btn-pill-icon svg { animation: spin-smooth 1s linear infinite; }
+
+        .leader-card {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--hairline);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            box-shadow: var(--inner-glow);
+            transition: border-color 400ms var(--ease-spring), background 400ms var(--ease-spring);
+        }
+        .leader-card:hover { border-color: var(--hairline-strong); background: rgba(255,255,255,0.04); }
+        .leader-card .leader-top {
+            display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;
+        }
+        .leader-name {
+            font-family: var(--font-display);
+            font-size: 13px; font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        .leader-title { font-size: 11px; color: var(--text-dim); margin-top: 3px; font-family: var(--font-display); }
+        .leader-confidence {
+            font-family: var(--font-mono);
+            font-size: 10px; font-weight: 500;
+            padding: 3px 9px; border-radius: 999px;
+            white-space: nowrap;
+            letter-spacing: 0.06em;
+            border: 1px solid transparent;
+        }
+        .leader-confidence.high { background: rgba(34,197,94,0.08); color: #6ee7a3; border-color: rgba(34,197,94,0.25); }
+        .leader-confidence.medium { background: rgba(234,179,8,0.08); color: #fbd24f; border-color: rgba(234,179,8,0.3); }
+        .leader-confidence.low { background: rgba(239,68,68,0.08); color: #ff8b8b; border-color: rgba(239,68,68,0.3); }
+
+        .leader-emails { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+        .leader-email {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+            font-family: var(--font-mono);
+            color: var(--text-dim);
+            letter-spacing: -0.005em;
+        }
+        .leader-email .email-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .badge {
+            font-size: 9px;
+            font-family: var(--font-mono);
+            padding: 2px 7px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            border: 1px solid var(--hairline);
+            background: rgba(255,255,255,0.025);
+            color: var(--text-muted);
+        }
+        .badge.ok { background: rgba(34,197,94,0.08); color: #6ee7a3; border-color: rgba(34,197,94,0.3); }
+        .badge.warn { background: rgba(234,179,8,0.08); color: #fbd24f; border-color: rgba(234,179,8,0.3); }
+        .badge.bad { background: rgba(239,68,68,0.08); color: #ff8b8b; border-color: rgba(239,68,68,0.3); }
+
+        .why-score {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: var(--text-muted);
+            font-size: 10px;
+            margin-left: 6px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 14px; height: 14px;
+            text-align: center;
+            line-height: 12px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .why-score:hover { color: var(--accent); border-color: var(--accent); }
+        .why-tooltip {
+            position: absolute;
+            top: 18px;
+            right: 0;
+            min-width: 200px;
+            background: var(--surface-3);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 11px;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text);
+            text-align: left;
+            display: none;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            white-space: normal;
+        }
+        .why-score:hover .why-tooltip { display: block; }
+        .why-tooltip .why-row {
+            display: flex; justify-content: space-between; gap: 12px;
+            font-family: 'JetBrains Mono', monospace; font-size: 10px;
+            color: var(--text-dim);
+        }
+        .leader-meta {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .leader-meta a { color: var(--blue); text-decoration: none; }
+
+        @media (max-width: 1100px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                padding: 24px 20px 48px;
+                gap: 20px;
+            }
+            .right-panel {
+                position: static;
+                max-height: none;
+            }
+            .header-inner {
+                flex-wrap: wrap;
+                padding: 14px 20px;
+            }
+            .stats-bar { display: none; }
+        }
+
+        .main-layout > .left-col,
+        .main-layout > .right-panel {
+            animation: fade-up 800ms var(--ease-spring) both;
+        }
+        .main-layout > .right-panel { animation-delay: 100ms; }
+
+        ::selection { background: rgba(255,107,43,0.3); color: var(--text); }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.06);
+            border-radius: 4px;
+            transition: background 200ms;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+    <div class="glow-orb orange"></div>
+    <div class="glow-orb blue"></div>
+    <div class="glow-orb purple"></div>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-mark">io</div>
+                <span>Outreach<span class="logo-serif">&nbsp;machine</span></span>
+            </div>
+            <div class="header-right">
+                <div class="stats-bar" id="statsBar">
+                    <div class="stat-item">
+                        <span class="stat-dot orange"></span>
+                        <span class="stat-value" id="statCompanies">—</span>
+                        <span>companies</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-dot green"></span>
+                        <span class="stat-value" id="statFounders">—</span>
+                        <span>founders</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-dot blue"></span>
+                        <span class="stat-value" id="statHiring">—</span>
+                        <span>hiring</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-ghost btn-profile" id="profileBtn" onclick="openProfileModal()" title="Set your GitHub so emails reference your real projects">
+                    <span id="profileBtnLabel">Set profile</span>
+                </button>
+                <div class="auth-area" id="authArea">
+                    <a href="/auth/login" class="btn-google">
+                        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Sign in with Google
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <div class="left-col">
+            <div class="panel">
+                <div class="tabs">
+                    <button class="tab active" id="tabYc" onclick="switchTab('yc')">
+                        YC Companies <span class="tab-count" id="tabYcCount">-</span>
+                    </button>
+                    <button class="tab" id="tabMy" onclick="switchTab('my')">
+                        My Companies <span class="tab-count" id="tabMyCount">0</span>
+                    </button>
+                </div>
+
+                <div id="ycView">
+                    <div class="search-bar">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search companies, tags, industries...">
+                        <div class="batch-select" id="batchSelect">
+                            <button class="batch-btn" id="batchBtn" type="button" onclick="toggleBatchDropdown(event)">
+                                <span id="batchLabel">All Years</span>
+                                <span style="margin-left:auto;opacity:0.5;font-size:10px;">▾</span>
+                            </button>
+                            <div class="batch-dropdown" id="batchDropdown" style="display:none;"></div>
+                        </div>
+                        <select class="filter-select" id="filterIndustry">
+                            <option value="">All Industries</option>
+                        </select>
+                        <select class="filter-select" id="filterMisc">
+                            <option value="">All Companies</option>
+                            <option value="hiring">Hiring Only</option>
+                            <option value="founders">Has Founders</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="triggerScrape()">Scrape YC</button>
+                    </div>
+                    <div class="company-list" id="companyList">
+                        <div class="empty-state">
+                            <h3>Pulling the latest batch.</h3>
+                            <p>Scraping Y Combinator's directory in the background. Hold tight.</p>
+                            <p style="margin-top:14px;"><span class="loading-spinner"></span></p>
+                        </div>
+                    </div>
+                    <div class="pagination" id="pagination"></div>
+                </div>
+
+                <div id="myView" style="display:none;">
+                    <div class="search-bar" style="flex-direction:column;align-items:stretch;gap:10px;">
+                        <div style="display:flex;gap:8px;">
+                            <input type="text" class="search-input" id="discoverInput" placeholder="Discover by category — type 'crypto', 'ai', 'cybersec', 'fintech', 'health', 'devtools', 'climate'" style="flex:1;">
+                            <button class="btn btn-primary" id="discoverBtn" onclick="discoverCompanies()">Discover</button>
+                        </div>
+                        <div style="display:flex;gap:8px;">
+                            <input type="text" class="search-input" id="addUrlInput" placeholder="...or paste a website to add a single company" style="flex:1;">
+                            <button class="btn btn-ghost" id="addUrlBtn" onclick="addCompanyFromUrl()">+ Add</button>
+                        </div>
+                        <div style="display:flex;gap:8px;">
+                            <input type="text" class="search-input" id="myxSearchInput" placeholder="Search your companies..." style="flex:1;">
+                        </div>
+                    </div>
+                    <div id="bulkBar" style="display:none;padding:12px 22px;border-bottom:1px solid var(--hairline);align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,rgba(255,107,43,0.04),transparent);">
+                        <span style="font-size:12px;color:var(--text-dim);font-family:var(--font-display);letter-spacing:-0.005em;" id="bulkBarText"></span>
+                        <button class="btn btn-primary btn-tiny" id="emailEveryoneBtn" onclick="emailEveryone()">&#9993; Email everyone</button>
+                    </div>
+                    <div class="company-list" id="myCompanyList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-backdrop" id="discoverModal">
+            <div class="modal" style="max-width:680px;">
+                <div class="modal-header">
+                    <span class="modal-title" id="discoverModalTitle">Discovered companies</span>
+                    <button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+                </div>
+                <div class="modal-body" style="gap:8px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted);">
+                        <span id="discoverSubtitle"></span>
+                        <button class="btn-tiny btn btn-ghost" type="button" onclick="discoverSelectAll()">Select all</button>
+                    </div>
+                    <div id="discoverList" class="hunter-results" style="max-height:50vh;"></div>
+                    <div style="font-size:11px;color:var(--text-muted);line-height:1.5;">
+                        Each pick runs Hunter.io → website crawl → GitHub commits to find founder/exec emails. Ones already in your list are greyed out.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost" onclick="closeDiscoverModal()">Close</button>
+                    <button class="btn btn-primary" id="discoverImportBtn" onclick="importDiscovered()">Import selected</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-backdrop" id="profileModal">
+            <div class="modal" style="max-width:640px;">
+                <div class="modal-header">
+                    <span class="modal-title">Your GitHub Profile</span>
+                    <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+                </div>
+                <div class="modal-body" style="gap:14px;">
+                    <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">
+                        Drop your GitHub username and we'll pull your top repos so emails reference your real projects (filling <code style="color:var(--text-dim);">{projects}</code>) instead of generic placeholders.
+                    </div>
+                    <div>
+                        <label>GitHub username</label>
+                        <div style="display:flex;gap:6px;">
+                            <input type="text" id="pf-username" placeholder="e.g. octocat or full URL" style="flex:1;">
+                            <button class="btn btn-ghost" id="pf-crawl" type="button" onclick="crawlGithub()">Crawl</button>
+                        </div>
+                        <div id="pf-gh-auth" style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;">
+                            <button class="btn btn-ghost" id="pf-gh-login" type="button" onclick="loginWithGithub()" style="display:none;">Sign in with GitHub</button>
+                            <span id="pf-gh-authed" style="display:none;font-size:12px;color:var(--green);">
+                                <strong style="font-family:'JetBrains Mono',monospace;">@<span id="pf-gh-login-name"></span></strong>
+                                signed in
+                                <button class="btn btn-ghost" type="button" onclick="logoutFromGithub()" style="margin-left:8px;font-size:11px;padding:2px 8px;">Sign out</button>
+                                <button class="btn btn-ghost" type="button" onclick="switchGithubAccount()" style="margin-left:4px;font-size:11px;padding:2px 8px;" title="Sign out here and on github.com so you can sign in as a different user">Switch account</button>
+                            </span>
+                            <label id="pf-private-wrap" style="display:none;font-size:12px;color:var(--text-dim);align-items:center;gap:6px;">
+                                <input type="checkbox" id="pf-include-private" style="width:14px;height:14px;accent-color:var(--accent);"> Include private repos
+                            </label>
+                            <span id="pf-gh-hint" style="font-size:11px;color:var(--text-muted);"></span>
+                        </div>
+                        <div id="pf-status" style="font-size:11px;color:var(--text-muted);margin-top:6px;display:none;"></div>
+                    </div>
+                    <div id="pf-results" style="display:none;flex-direction:column;gap:10px;">
+                        <div>
+                            <label>All projects (uncheck to omit, edit description to refine — only top 3 by score appear in the email)</label>
+                            <div id="pf-repos-count" class="pf-repos-count"></div>
+                            <div id="pf-projects" class="pf-projects-scroll"></div>
+                        </div>
+                        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+                            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Default substitution</div>
+                            <div style="font-size:12px;color:var(--text-dim);"><strong style="color:var(--text);">{projects}</strong> → <span id="pf-preview-projects"></span></div>
+                            <div id="pf-preview-interests" style="font-size:12px;color:var(--text-dim);margin-top:4px;"></div>
+                            <div style="font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.4;">
+                                When sending to a real company, we scrape their site and pick the projects and interests of yours that overlap most. This is just the fallback shape.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost" type="button" onclick="clearProfile()">Clear saved</button>
+                    <div style="flex:1;"></div>
+                    <button class="btn btn-ghost" onclick="closeProfileModal()">Close</button>
+                    <button class="btn btn-primary" id="pf-save" type="button" onclick="saveProfile()" disabled>Save profile</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-backdrop" id="customModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <span class="modal-title" id="customModalTitle">Add Company</span>
+                    <button class="modal-close" onclick="closeCustomModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div>
+                        <label>Company Name *</label>
+                        <input type="text" id="cf-name" placeholder="e.g. Acme Inc">
+                    </div>
+                    <div>
+                        <label>Website</label>
+                        <input type="text" id="cf-website" placeholder="https://acme.com">
+                    </div>
+                    <div>
+                        <label>One-liner</label>
+                        <input type="text" id="cf-oneliner" placeholder="What they do in one sentence">
+                    </div>
+                    <div>
+                        <label>Topics / Tags (comma-separated)</label>
+                        <input type="text" id="cf-tags" placeholder="AI, infrastructure, devtools">
+                        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">These fill the {topics} variable in your email.</div>
+                    </div>
+                    <div>
+                        <label>Founders / Contacts</label>
+                        <div id="cf-founders"></div>
+                        <button class="add-founder-btn" onclick="addFounderRow()">+ Add another</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost" onclick="closeCustomModal()">Cancel</button>
+                    <button class="btn btn-primary" id="cf-save" onclick="saveCustomCompany()">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="panel" style="display:flex;flex-direction:column;overflow:visible;">
+                <div class="panel-header">
+                    <div style="display:flex;flex-direction:column;gap:4px;">
+                        <span class="eyebrow"><span class="dot"></span>Composer</span>
+                        <span class="panel-title">Email <em style="font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--text-dim);">template</em></span>
+                    </div>
+                    <span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);letter-spacing:0.18em;text-transform:uppercase;">auto-fill</span>
+                </div>
+                <div class="template-area">
+                    <input type="text" class="subject-input" id="subjectInput" value="Building with {company}" placeholder="Email subject line...">
+                    <textarea id="templateInput"></textarea>
+                    <div class="template-vars">
+                        <span class="var-tag">{name}</span>
+                        <span class="var-tag">{company}</span>
+                        <span class="var-tag">{topics}</span>
+                        <span class="var-tag" title="From your GitHub profile">{projects}</span>
+                    </div>
+                </div>
+
+                <div class="detail-section" id="companyDetail" style="display:none;border-top:1px solid var(--border);">
+                    <h4>Selected Company</h4>
+                    <div id="detailContent"></div>
+                </div>
+
+                <div class="detail-section" id="foundersSection" style="display:none;border-top:1px solid var(--border);">
+                    <h4>Founders & Emails</h4>
+                    <div id="foundersList" style="max-height:300px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--surface-3) transparent;"></div>
+                </div>
+
+                <div class="leaders-section" id="leadersSection" style="display:none;">
+                    <div class="leaders-header">
+                        <div style="display:flex;flex-direction:column;gap:4px;">
+                            <span class="eyebrow"><span class="dot"></span>Recipient discovery</span>
+                            <h4 style="font-family:var(--font-display);font-size:14px;font-weight:500;letter-spacing:-0.02em;color:var(--text);text-transform:none;">First names <em style="font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--text-dim);">from public sources</em></h4>
+                        </div>
+                        <button class="btn-enrich" id="findNamesBtn" type="button" onclick="findNamesForSelected()" title="Scrape first names from The Org, LinkedIn snippets, GitHub, Wellfound, Crunchbase, and the company team page. No API keys, no credits.">Find recipients</button>
+                    </div>
+                    <div id="findNamesStatus" style="font-size:11px;color:var(--text-muted);margin-bottom:8px;display:none;"></div>
+                    <div id="findNamesSources" style="font-size:11px;color:var(--text-muted);display:none;flex-wrap:wrap;gap:8px;"></div>
+                    <details style="margin-top:12px;">
+                        <summary style="font-size:11px;color:var(--text-muted);cursor:pointer;user-select:none;">Paste a name list</summary>
+                        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+                            <p style="font-size:11px;color:var(--text-muted);margin:0;line-height:1.4;">One name per line — e.g. <span style="font-family:var(--font-mono,monospace);">Kamil Gulman</span>. Suffixes (Jr, PhD, IV) and middle initials are auto-stripped. Each name becomes one <span style="font-family:var(--font-mono,monospace);">firstname@</span> guess against this company's domain.</p>
+                            <textarea id="linkedinPasteInput" placeholder="Kamil Gulman&#10;Harley Zhang&#10;Nathan Cai&#10;..." style="width:100%;min-height:160px;padding:8px;font-size:11px;font-family:var(--font-mono,monospace);background:var(--surface-1);border:1px solid var(--border);border-radius:6px;color:var(--text);resize:vertical;"></textarea>
+                            <button class="btn-enrich" id="linkedinPasteBtn" type="button" onclick="importNameList()" style="align-self:flex-start;">Import names</button>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="preview-section" id="previewSection" style="display:none;">
+                    <div class="preview-header">
+                        <div class="preview-label">Live Preview</div>
+                        <div class="preview-status" id="previewStatus" data-state="live">
+                            <span class="preview-status-dot"></span>
+                            <span class="preview-status-text">Live preview from template</span>
+                        </div>
+                        <div class="preview-actions">
+                            <button type="button" class="btn btn-ghost btn-tiny" id="previewResetBtn" onclick="resetPreviewOverride()" title="Discard saved override and re-fill from template">Reset</button>
+                            <button type="button" class="btn btn-tiny preview-save-btn" id="previewSaveBtn" onclick="savePreviewOverride()">Save</button>
+                        </div>
+                    </div>
+                    <div class="preview-target" id="previewTarget"></div>
+                    <div class="preview-tabs" id="previewTabs"></div>
+                    <textarea id="previewText" class="preview-text" spellcheck="true"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+    const DEFAULT_TEMPLATE = `Hi {name}!
+
+I'm {your_name} and I build {your_focus_areas}.
+
+I've built things like {projects}.
+
+I'm really interested in {topics}, which is why {company} stood out to me.
+
+Would it be possible to join {company} as an engineering intern?
+
+Regards,
+{your_name}
+
+LinkedIn: linkedin({your_linkedin_url})
+GitHub: github({your_github_url})`;
+
+    let state = {
+        companies: [],
+        total: 0,
+        page: 1,
+        perPage: 50,
+        totalPages: 1,
+        selectedCompany: null,
+        sentEmails: new Set(JSON.parse(localStorage.getItem('sentEmails') || '[]')),
+        stats: {},
+        auth: { logged_in: false, email: '', name: '' },
+        selectedBatches: new Set(),
+        allBatches: [],
+        customCompanies: [],
+        currentTab: 'yc',
+        editingSlug: null,
+        bodyOverrides: JSON.parse(localStorage.getItem('bodyOverrides') || '{}'),
+        previewTarget: null,
+        previewSavedText: '',
+    };
+
+    // Overrides are now keyed by company slug only — a saved edit applies to
+    // every recipient at that company. The body is stored with the {name}
+    // placeholder intact, so each recipient still gets their own first name
+    // substituted at preview/send time.
+    (function migrateOverridesToCompanyScope() {
+        let dirty = false;
+        for (const k of Object.keys(state.bodyOverrides)) {
+            if (k.includes('::')) {
+                const [slug] = k.split('::');
+                if (slug && !state.bodyOverrides[slug]) {
+                    state.bodyOverrides[slug] = state.bodyOverrides[k];
+                }
+                delete state.bodyOverrides[k];
+                dirty = true;
+            }
+        }
+        if (dirty) localStorage.setItem('bodyOverrides', JSON.stringify(state.bodyOverrides));
+    })();
+
+    function _firstName(fullName) {
+        return (fullName || '').trim().split(/\s+/)[0] || '';
+    }
+    function _escapeRegex(s) {
+        return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+    function getOverride(slug) {
+        return state.bodyOverrides[slug] || null;
+    }
+    // Returns the override with {name} substituted for the given recipient.
+    function getRenderedOverride(slug, recipientName) {
+        const raw = getOverride(slug);
+        if (raw === null) return null;
+        return raw.replace(/\{name\}/g, _firstName(recipientName));
+    }
+    function setOverride(slug, body) {
+        state.bodyOverrides[slug] = body;
+        localStorage.setItem('bodyOverrides', JSON.stringify(state.bodyOverrides));
+    }
+    function deleteOverride(slug) {
+        delete state.bodyOverrides[slug];
+        localStorage.setItem('bodyOverrides', JSON.stringify(state.bodyOverrides));
+    }
+
+    const $ = id => document.getElementById(id);
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+        let savedTpl = localStorage.getItem('emailTemplate') || DEFAULT_TEMPLATE;
+        // Migrations on the saved template:
+        //   1. swap the old hardcoded phrase for the {projects} variable
+        //   2. strip out any {stack} references — we removed that variable
+        //   3. update wording: "worked on things like" -> "built things like"
+        //   4. move "(my dream company)" to the second {company} mention
+        const OLD_PHRASE = 'trading-related bots, escrow systems, and AI workflows';
+        let migrated = false;
+        if (savedTpl.includes(OLD_PHRASE) && !savedTpl.includes('{projects}')) {
+            savedTpl = savedTpl.replace(OLD_PHRASE, '{projects}');
+            migrated = true;
+        }
+        if (savedTpl.includes('{stack}')) {
+            savedTpl = savedTpl
+                .replace(/,?\s*(?:using\s+)?(?:mostly\s+)?(?:with\s+)?\{stack\}/g, '')
+                .replace(/\{stack\}/g, '')
+                .replace(/  +/g, ' ');
+            migrated = true;
+        }
+        if (savedTpl.includes("worked on things like")) {
+            savedTpl = savedTpl.replace(/worked on things like/g, "built things like");
+            migrated = true;
+        }
+        if (savedTpl.includes("{company} (my dream company) stood out")) {
+            savedTpl = savedTpl.replace(
+                "{company} (my dream company) stood out",
+                "{company} stood out"
+            );
+            // Add the parenthetical to the second mention if not already there.
+            if (!savedTpl.includes("join {company} (my dream company)")) {
+                savedTpl = savedTpl.replace(
+                    "join {company}",
+                    "join {company} (my dream company)"
+                );
+            }
+            migrated = true;
+        }
+        if (migrated) {
+            localStorage.setItem('emailTemplate', savedTpl);
+        }
+        $('templateInput').value = savedTpl;
+        const savedSubject = localStorage.getItem('emailSubject');
+        $('subjectInput').value = (savedSubject && savedSubject !== 'Internship at {company} - 17yo Engineer') ? savedSubject : 'Building with {company}';
+
+        $('templateInput').addEventListener('input', () => {
+            localStorage.setItem('emailTemplate', $('templateInput').value);
+            // Only refresh preview when current target has no saved override —
+            // otherwise the user's saved text is what's being sent and template
+            // edits should not silently overwrite it.
+            const t = state.previewTarget;
+            if (!t || !getOverride(t.slug)) updatePreview();
+        });
+        $('subjectInput').addEventListener('input', () => {
+            localStorage.setItem('emailSubject', $('subjectInput').value);
+        });
+
+        $('previewText').addEventListener('input', onPreviewEdited);
+
+        let searchTimeout;
+        $('searchInput').addEventListener('input', () => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => { state.page = 1; fetchCompanies(); }, 300);
+        });
+
+        $('filterIndustry').addEventListener('change', () => { state.page = 1; fetchCompanies(); });
+        $('filterMisc').addEventListener('change', () => { state.page = 1; fetchCompanies(); });
+
+        document.addEventListener('click', e => {
+            if (!e.target.closest('#batchSelect')) {
+                $('batchDropdown').style.display = 'none';
+            }
+        });
+
+        $('myxSearchInput').addEventListener('input', () => renderMyCompanies());
+        $('addUrlInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); addCompanyFromUrl(); }
+        });
+        $('discoverInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); discoverCompanies(); }
+        });
+
+        checkAuth();
+        fetchStats();
+        fetchCompanies();
+        fetchCustomCompanies();
+        fetchProfile();
+
+        // After GitHub OAuth callback we land on /?github_login=1#profile.
+        // Reopen the profile modal so the user sees the new authed state.
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('github_login') === '1' || window.location.hash === '#profile') {
+            openProfileModal();
+            params.delete('github_login');
+            const cleanQs = params.toString();
+            const cleanUrl = window.location.pathname + (cleanQs ? `?${cleanQs}` : '');
+            history.replaceState({}, '', cleanUrl);
+        }
+    });
+
+    // ---- Tabs ----
+
+    function switchTab(tab) {
+        state.currentTab = tab;
+        state.selectedCompany = null;
+        $('tabYc').classList.toggle('active', tab === 'yc');
+        $('tabMy').classList.toggle('active', tab === 'my');
+        $('ycView').style.display = tab === 'yc' ? '' : 'none';
+        $('myView').style.display = tab === 'my' ? '' : 'none';
+        $('companyDetail').style.display = 'none';
+        $('foundersSection').style.display = 'none';
+        const ls = $('leadersSection'); if (ls) ls.style.display = 'none';
+        $('previewSection').style.display = 'none';
+        if (tab === 'my') renderMyCompanies();
+        updateBulkBar();
+    }
+
+    // ---- Custom Companies ----
+
+    async function fetchCustomCompanies() {
+        try {
+            const resp = await fetch('/api/custom-companies');
+            const data = await resp.json();
+            state.customCompanies = data.companies || [];
+            $('tabMyCount').textContent = state.customCompanies.length;
+            if (state.currentTab === 'my') renderMyCompanies();
+            updateBulkBar();
+        } catch (e) {
+            console.error('Failed to load custom companies', e);
+        }
+    }
+
+    function renderMyCompanies() {
+        const list = $('myCompanyList');
+        const q = ($('myxSearchInput').value || '').toLowerCase().trim();
+        // Newest-added first. The backend appends new entries, so reversing
+        // the source list puts the most recent at the top.
+        let companies = [...state.customCompanies].reverse();
+        if (q) {
+            companies = companies.filter(c =>
+                (c.name || '').toLowerCase().includes(q) ||
+                (c.one_liner || '').toLowerCase().includes(q) ||
+                (c.tags || []).join(' ').toLowerCase().includes(q)
+            );
+        }
+
+        if (!companies.length) {
+            if (!state.customCompanies.length) {
+                list.innerHTML = `<div class="my-empty">
+                    <h3>No companies yet</h3>
+                    <p>Add any company you want to reach out to — startups, agencies, anyone.<br>The same template and Gmail flow works for all of them.</p>
+                    <button class="btn btn-primary" onclick="openCustomModal()">+ Add your first company</button>
+                </div>`;
+            } else {
+                list.innerHTML = `<div class="empty-state"><h3>No matches</h3><p>Try a different search.</p></div>`;
+            }
+            return;
+        }
+
+        list.innerHTML = companies.map(c => {
+            const founderCount = (c.founders || []).length;
+            const emailableCount = (c.founders || []).filter(f => f.email).length;
+            const isActive = state.selectedCompany?.slug === c.slug;
+            const sentCount = (c.founders || []).filter(f => state.sentEmails.has(f.email)).length;
+            const allSent = emailableCount > 0 && sentCount === emailableCount;
+
+            return `<div class="company-card ${isActive ? 'active' : ''}" onclick="selectCustomCompany('${esc(c.slug)}')">
+                <div class="company-top">
+                    <div class="company-logo" style="display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-dim);font-size:14px;">
+                        ${esc((c.name || '?').charAt(0).toUpperCase())}
+                    </div>
+                    <div class="company-info">
+                        <div class="company-name">
+                            ${esc(c.name)}
+                            ${sentCount > 0 ? `<span class="sent-indicator">&#10003; ${sentCount} sent</span>` : ''}
+                        </div>
+                        <div class="company-oneliner">${esc(c.one_liner || '')}</div>
+                    </div>
+                    <div class="card-actions" onclick="event.stopPropagation()">
+                        ${emailableCount > 0 ? `<button class="btn-email-all" id="emailall-${esc(c.slug)}" onclick="sendAllEmails('${esc(c.slug)}', event)" title="Email all ${emailableCount}">
+                            ${allSent ? '&#10003; Sent' : `&#9993; All${emailableCount > 1 ? ' (' + emailableCount + ')' : ''}`}
+                        </button>` : ''}
+                        <button class="btn-enrich-card" onclick="findNamesBySlug('${esc(c.slug)}', event)" title="Scrape first names from public sources and generate email guesses">${(c.founders || []).length ? 'Re-find' : 'Find names'}</button>
+                        <button class="icon-btn" onclick="openCustomModal('${esc(c.slug)}')" title="Edit">Edit</button>
+                        <button class="icon-btn danger" onclick="deleteCustomCompany('${esc(c.slug)}', event)" title="Delete">&times;</button>
+                    </div>
+                </div>
+                <div class="company-meta">
+                    ${founderCount ? `<span class="company-tag">${founderCount} contact${founderCount > 1 ? 's' : ''}</span>` : '<span class="company-tag" style="color:var(--text-muted)">no contacts yet</span>'}
+                    ${c.domain ? `<span class="company-tag">${esc(c.domain)}</span>` : ''}
+                    ${(c.tags || []).slice(0, 3).map(t => `<span class="company-tag">${esc(t)}</span>`).join('')}
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function selectCustomCompany(slug) {
+        const company = state.customCompanies.find(c => c.slug === slug);
+        if (!company) return;
+        state.selectedCompany = company;
+        renderMyCompanies();
+        renderSelectedCompany(company);
+    }
+
+    // Shared rendering used by both YC and custom selection.
+    function renderSelectedCompany(company) {
+        const detail = $('companyDetail');
+        detail.style.display = 'block';
+        $('detailContent').innerHTML = `
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+                <strong style="font-size:15px;">${esc(company.name)}</strong>
+                ${company.website ? `<a href="${esc(company.website)}" target="_blank" style="font-size:11px;color:var(--blue);text-decoration:none;font-family:'JetBrains Mono',monospace;">${esc(company.domain || company.website)}</a>` : ''}
+                ${company.yc_url ? `<a href="${esc(company.yc_url)}" target="_blank" style="font-size:11px;color:var(--accent);text-decoration:none;">YC Page</a>` : ''}
+            </div>
+            <div class="detail-desc">${esc(company.one_liner || company.long_description || '')}</div>
+            <div class="tag-list" style="margin-top:8px;">
+                ${(company.tags || []).map(t => `<span class="company-tag">${esc(t)}</span>`).join('')}
+                ${(company.industries || []).map(t => `<span class="company-tag" style="color:var(--blue);">${esc(t)}</span>`).join('')}
+            </div>
+        `;
+
+        const fSection = $('foundersSection');
+        const founders = company.founders || [];
+        if (founders.length) {
+            fSection.style.display = 'block';
+            const isGmail = state.auth.logged_in;
+            const hasSave = getOverride(company.slug) !== null;
+            $('foundersList').innerHTML = founders.map(f => {
+                const isSent = state.sentEmails.has(f.email);
+                const btnClass = isGmail ? 'btn btn-send gmail' : 'btn btn-send';
+                const btnLabel = isGmail ? 'Gmail' : 'Send';
+                const saveBadge = hasSave ? '<span class="sent-indicator" style="color:#6dd58c;border-color:rgba(109,213,140,0.35);background:rgba(109,213,140,0.08);" title="A saved override exists for this company — that exact text will be sent to all recipients">&#10003; saved</span>' : '';
+                return `<div class="founder-row">
+                    <div class="founder-info">
+                        <div class="founder-name">${esc(f.name)} ${isSent ? '<span class="sent-indicator">&#10003; sent</span>' : ''} ${saveBadge}</div>
+                        <div class="founder-email">${esc(f.email || 'no email')}</div>
+                        <div class="founder-title">${esc(f.title || '')}</div>
+                    </div>
+                    <div class="founder-actions">
+                        ${f.email ? `<button class="${btnClass}" id="send-${esc(f.email).replace(/[@.]/g,'_')}" onclick="sendEmail('${esc(f.email)}', '${esc(f.name)}', '${esc(company.slug)}')" ${isSent ? 'disabled title="Already sent"' : ''}>
+                            ${isSent ? '&#10003; Sent' : `&#9993; ${btnLabel}`}
+                        </button>` : ''}
+                        ${f.email ? `<button class="btn btn-ghost btn-tiny" onclick="copyEmail('${esc(f.email)}')">Copy</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        } else {
+            fSection.style.display = 'block';
+            $('foundersList').innerHTML = `<p style="font-size:12px;color:var(--text-muted);">No contacts yet${company.is_custom ? ' — click Edit to add some.' : '.'}</p>`;
+        }
+
+        if (founders.length) {
+            updatePreview(founders[0].name, founders[0].email);
+        } else {
+            updatePreview();
+        }
+
+        renderRecipientsSection(company);
+    }
+
+    // ---- Recipient discovery (free public sources) ----
+
+    function renderRecipientsSection(company) {
+        const section = $('leadersSection');
+        if (!company || !company.is_custom) {
+            section.style.display = 'none';
+            return;
+        }
+        section.style.display = 'block';
+        $('findNamesStatus').style.display = 'none';
+
+        const counts = company.recipients_source_counts || {};
+        const entries = Object.entries(counts);
+        const sourcesEl = $('findNamesSources');
+        if (entries.length) {
+            sourcesEl.style.display = 'flex';
+            sourcesEl.innerHTML = entries.map(([k, v]) => `<span class="company-tag">${esc(k)}: ${v}</span>`).join('');
+        } else {
+            sourcesEl.style.display = 'none';
+        }
+        $('findNamesBtn').textContent = (company.founders || []).length ? 'Re-find' : 'Find recipients';
+    }
+
+    async function findNamesBySlug(slug, event) {
+        if (event) event.stopPropagation();
+        const company = state.customCompanies.find(c => c.slug === slug);
+        if (!company) return;
+        await findNames(company);
+    }
+
+    async function findNamesForSelected() {
+        const company = state.selectedCompany;
+        if (!company) {
+            showToast('Pick a company first', 'error');
+            return;
+        }
+        await findNames(company);
+    }
+
+    async function findNames(company) {
+        const isSelected = state.selectedCompany?.slug === company.slug;
+        const btn = isSelected ? $('findNamesBtn') : null;
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="sending-spinner"></span> Scanning...';
+            $('findNamesStatus').style.display = 'block';
+            $('findNamesStatus').textContent = `Scraping 6 free sources for ${company.domain || company.name}...`;
+        } else {
+            showToast(`Finding recipients for ${company.name}...`, 'success');
+        }
+
+        try {
+            const resp = await fetch('/api/find-names', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ slug: company.slug }),
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || 'find-names failed');
+
+            await fetchCustomCompanies();
+            const updated = state.customCompanies.find(c => c.slug === company.slug);
+            if (isSelected && updated) {
+                state.selectedCompany = updated;
+                renderSelectedCompany(updated);
+            } else {
+                renderMyCompanies();
+            }
+            const ppl = data.people_count || 0;
+            const recips = data.recipients_count || 0;
+            const tone = recips > 0 ? 'success' : 'error';
+            showToast(`Found ${ppl} ${ppl === 1 ? 'person' : 'people'} → ${recips} email guesses (${data.duration_ms || '?'}ms)`, tone);
+        } catch (e) {
+            showToast(e.message || 'find-names failed', 'error');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = (state.selectedCompany?.founders || []).length ? 'Re-find' : 'Find recipients';
+                $('findNamesStatus').style.display = 'none';
+            }
+        }
+    }
+
+    async function importNameList() {
+        const company = state.selectedCompany;
+        if (!company) {
+            showToast('Pick a company first', 'error');
+            return;
+        }
+        const textarea = $('linkedinPasteInput');
+        const text = (textarea?.value || '').trim();
+        if (!text) {
+            showToast('Paste a name list (one name per line) first', 'error');
+            textarea?.focus();
+            return;
+        }
+        const btn = $('linkedinPasteBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="sending-spinner"></span> Parsing...';
+        try {
+            const resp = await fetch('/api/parse-names', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ slug: company.slug, text }),
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || 'parse-names failed');
+
+            await fetchCustomCompanies();
+            const updated = state.customCompanies.find(c => c.slug === company.slug);
+            if (updated) {
+                state.selectedCompany = updated;
+                renderSelectedCompany(updated);
+            }
+            const ppl = data.people_count || 0;
+            const recips = data.recipients_count || 0;
+            const tone = recips > 0 ? 'success' : 'error';
+            showToast(`Imported ${ppl} ${ppl === 1 ? 'person' : 'people'} → ${recips} email guesses`, tone);
+            if (recips > 0) textarea.value = '';
+        } catch (e) {
+            showToast(e.message || 'parse-names failed', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Import names';
+        }
+    }
+
+    // ---- One-paste add by URL ----
+
+    async function addCompanyFromUrl() {
+        const input = $('addUrlInput');
+        const url = input.value.trim();
+        if (!url) {
+            showToast('Paste a website link first', 'error');
+            input.focus();
+            return;
+        }
+        const btn = $('addUrlBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="sending-spinner"></span> Looking up...';
+
+        try {
+            const resp = await fetch('/api/custom-companies/from-url', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url }),
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || 'Could not add company');
+
+            input.value = '';
+            await fetchCustomCompanies();
+            const co = data.company;
+            const verb = data.deduped ? 'Already had' : 'Added';
+            showToast(`${verb} ${co.name} — click "Find recipients" to scrape names`, 'success');
+
+            // Auto-select so the user can hit Find recipients immediately.
+            selectCustomCompany(co.slug);
+            if (!data.deduped) {
+                await findNames(co);
+            }
+        } catch (e) {
+            showToast(e.message || 'Failed to add company', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '+ Add';
+        }
+    }
+
+    // ---- Discover by category ----
+
+    let discoveredCompanies = [];
+
+    async function discoverCompanies() {
+        const query = $('discoverInput').value.trim();
+        if (!query) {
+            showToast('Type a category like "crypto" or "ai"', 'error');
+            return;
+        }
+        const btn = $('discoverBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="sending-spinner"></span> Searching...';
+
+        try {
+            const resp = await fetch('/api/discover-companies', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ category: query }),
+            });
+            const data = await resp.json();
+            if (!resp.ok) {
+                const hint = data.categories ? ` Try: ${data.categories.join(', ')}` : '';
+                showToast((data.error || 'Discovery failed') + hint, 'error');
+                return;
+            }
+            discoveredCompanies = data.companies || [];
+            $('discoverModalTitle').textContent = `${discoveredCompanies.length} ${data.category} companies`;
+            $('discoverSubtitle').textContent = `Pick the ones you want to add — emails will be auto-imported via Hunter, website crawl, or GitHub.`;
+            $('discoverList').innerHTML = discoveredCompanies.map((c, i) => `
+                <label class="hunter-row ${c.already_added ? 'added' : ''}" for="dc-${i}">
+                    <input type="checkbox" class="hunter-check" id="dc-${i}" data-idx="${i}" ${c.already_added ? 'disabled' : ''}>
+                    <div class="hunter-info">
+                        <div class="hunter-name">${esc(c.name)}</div>
+                        <div class="hunter-meta">${esc(c.domain)}</div>
+                    </div>
+                    ${c.already_added ? '<span class="hunter-conf low">already added</span>' : ''}
+                </label>
+            `).join('');
+            $('discoverModal').classList.add('show');
+        } catch (e) {
+            showToast('Discovery request failed', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = 'Discover';
+        }
+    }
+
+    function closeDiscoverModal() {
+        $('discoverModal').classList.remove('show');
+    }
+
+    function discoverSelectAll() {
+        document.querySelectorAll('#discoverList .hunter-check:not(:disabled)').forEach(cb => cb.checked = true);
+    }
+
+    async function importDiscovered() {
+        const checks = [...document.querySelectorAll('#discoverList .hunter-check:checked')];
+        if (!checks.length) {
+            showToast('Pick at least one company', 'error');
+            return;
+        }
+        const picks = checks.map(cb => discoveredCompanies[parseInt(cb.dataset.idx, 10)]);
+
+        const btn = $('discoverImportBtn');
+        btn.disabled = true;
+
+        let added = 0;
+        let totalEmails = 0;
+        for (let i = 0; i < picks.length; i++) {
+            const c = picks[i];
+            btn.innerHTML = `<span class="sending-spinner"></span> ${i + 1}/${picks.length} — ${esc(c.name)}`;
+            try {
+                const resp = await fetch('/api/custom-companies/from-url', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: c.website, name: c.name }),
+                });
+                const data = await resp.json();
+                if (resp.ok) {
+                    added++;
+                    totalEmails += data.found_emails || 0;
+                    // mark added in the live list so user sees progress
+                    const cb = document.getElementById(`dc-${discoveredCompanies.indexOf(c)}`);
+                    if (cb) {
+                        cb.checked = false;
+                        cb.disabled = true;
+                        cb.closest('.hunter-row').classList.add('added');
+                    }
+                }
+            } catch (e) {
+                console.error('Failed to import', c, e);
+            }
+        }
+
+        await fetchCustomCompanies();
+        btn.disabled = false;
+        btn.innerHTML = 'Import selected';
+        showToast(`Imported ${added} companies (${totalEmails} contacts)`, added > 0 ? 'success' : 'error');
+    }
+
+    // ---- Email Everyone ----
+
+    function unsentFoundersAcrossCustom() {
+        const out = [];
+        for (const c of state.customCompanies) {
+            for (const f of (c.founders || [])) {
+                if (f.email && !state.sentEmails.has(f.email)) {
+                    out.push({ founder: f, company: c });
+                }
+            }
+        }
+        return out;
+    }
+
+    function updateBulkBar() {
+        const bar = $('bulkBar');
+        if (state.currentTab !== 'my') {
+            bar.style.display = 'none';
+            return;
+        }
+        const unsent = unsentFoundersAcrossCustom();
+        if (!unsent.length) {
+            bar.style.display = 'none';
+            return;
+        }
+        const cos = new Set(unsent.map(u => u.company.slug)).size;
+        $('bulkBarText').textContent = `${unsent.length} unsent contact${unsent.length > 1 ? 's' : ''} across ${cos} compan${cos > 1 ? 'ies' : 'y'}`;
+        bar.style.display = 'flex';
+    }
+
+    async function emailEveryone() {
+        if (!state.auth.logged_in) {
+            showToast('Sign in with Google first', 'error');
+            return;
+        }
+        const targets = unsentFoundersAcrossCustom();
+        if (!targets.length) {
+            showToast('Nothing to send', 'error');
+            return;
+        }
+        if (!confirm(`Send the template to ${targets.length} contact${targets.length > 1 ? 's' : ''} across all your custom companies?`)) {
+            return;
+        }
+
+        const btn = $('emailEveryoneBtn');
+        btn.disabled = true;
+
+        const template = $('templateInput').value;
+        const subject = $('subjectInput').value;
+        let sent = 0;
+
+        for (let i = 0; i < targets.length; i++) {
+            const { founder, company } = targets[i];
+            btn.innerHTML = `<span class="sending-spinner"></span> ${i + 1}/${targets.length}`;
+            try {
+                const resp = await fetch('/api/gmail-send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        template,
+                        founder_name: founder.name,
+                        founder_email: founder.email,
+                        company_slug: company.slug,
+                        subject,
+                    }),
+                });
+                const data = await resp.json();
+                if (resp.ok && data.success) {
+                    state.sentEmails.add(founder.email);
+                    sent++;
+                } else if (resp.status === 401) {
+                    state.auth = { logged_in: false };
+                    renderAuth();
+                    showToast('Session expired — sign in again', 'error');
+                    break;
+                }
+            } catch (e) {
+                console.error('Send failed', founder, e);
+            }
+        }
+
+        localStorage.setItem('sentEmails', JSON.stringify([...state.sentEmails]));
+        refreshActiveList();
+        updateBulkBar();
+        btn.disabled = false;
+        btn.innerHTML = '&#9993; Email everyone';
+        showToast(`Sent ${sent}/${targets.length} emails`, sent > 0 ? 'success' : 'error');
+    }
+
+    // ---- Edit modal (manual entry / edit) ----
+
+    function openCustomModal(slug) {
+        state.editingSlug = slug || null;
+        $('customModalTitle').textContent = slug ? 'Edit Company' : 'Add Company';
+        const c = slug ? state.customCompanies.find(x => x.slug === slug) : null;
+        $('cf-name').value = c?.name || '';
+        $('cf-website').value = c?.website || '';
+        $('cf-oneliner').value = c?.one_liner || '';
+        $('cf-tags').value = (c?.tags || []).join(', ');
+        $('cf-founders').innerHTML = '';
+        const founders = c?.founders?.length ? c.founders : [{ name: '', email: '', title: '' }];
+        founders.forEach(f => addFounderRow(f));
+        $('customModal').classList.add('show');
+        setTimeout(() => $('cf-name').focus(), 50);
+    }
+
+    function closeCustomModal() {
+        $('customModal').classList.remove('show');
+        state.editingSlug = null;
+    }
+
+    // ---- GitHub profile modal ----
+
+    state.profile = null;
+    state.profileDraft = null;
+
+    async function fetchProfile() {
+        try {
+            const resp = await fetch('/api/profile');
+            const data = await resp.json();
+            state.profile = (data && data.username) ? data : null;
+        } catch (e) { state.profile = null; }
+        renderProfileButton();
+    }
+
+    function renderProfileButton() {
+        const btn = $('profileBtn');
+        const label = $('profileBtnLabel');
+        if (state.profile && state.profile.username) {
+            btn.classList.add('set');
+            label.textContent = `@${state.profile.username}`;
+        } else {
+            btn.classList.remove('set');
+            label.textContent = 'Set profile';
+        }
+    }
+
+    function openProfileModal() {
+        $('profileModal').classList.add('show');
+        const usernameInput = $('pf-username');
+        if (state.profile) {
+            usernameInput.value = state.profile.username || '';
+            state.profileDraft = JSON.parse(JSON.stringify(state.profile));
+            renderProfileDraft();
+        } else {
+            usernameInput.value = '';
+            state.profileDraft = null;
+            $('pf-results').style.display = 'none';
+            $('pf-save').disabled = true;
+        }
+        refreshGithubAuthState();
+        setTimeout(() => usernameInput.focus(), 50);
+    }
+
+    async function refreshGithubAuthState() {
+        try {
+            const resp = await fetch('/api/profile/github/status');
+            const data = await resp.json();
+            const loginBtn = $('pf-gh-login');
+            const authedSpan = $('pf-gh-authed');
+            const privateWrap = $('pf-private-wrap');
+            const hint = $('pf-gh-hint');
+            if (!data.configured) {
+                loginBtn.style.display = 'none';
+                authedSpan.style.display = 'none';
+                privateWrap.style.display = 'none';
+                hint.textContent = 'Set GITHUB_CLIENT_ID + GITHUB_CLIENT_SECRET on the server to enable private-repo scanning.';
+                return;
+            }
+            if (data.authed) {
+                loginBtn.style.display = 'none';
+                authedSpan.style.display = 'inline-flex';
+                privateWrap.style.display = 'inline-flex';
+                $('pf-gh-login-name').textContent = data.login || '';
+                hint.textContent = 'Higher rate limit + private repos available.';
+                if (!$('pf-username').value && data.login) {
+                    $('pf-username').value = data.login;
+                }
+            } else {
+                loginBtn.style.display = 'inline-flex';
+                authedSpan.style.display = 'none';
+                privateWrap.style.display = 'none';
+                hint.textContent = 'Sign in to include private repos and avoid the 60/hr rate limit.';
+            }
+        } catch (e) {
+            // non-fatal
+        }
+    }
+
+    function loginWithGithub() {
+        window.location.href = '/auth/github/login';
+    }
+
+    async function logoutFromGithub() {
+        try {
+            await fetch('/auth/github/logout', { method: 'POST' });
+        } catch (e) {}
+        refreshGithubAuthState();
+    }
+
+    // GitHub OAuth re-uses the existing github.com session, so plain Sign-out
+    // followed by Sign-in just re-authenticates as the same user. To actually
+    // switch accounts we have to clear the github.com session too — which only
+    // the user can do (cross-origin). We pop github.com/logout in a new tab,
+    // ask them to confirm there, then bring them back to authorize.
+    async function switchGithubAccount() {
+        try {
+            await fetch('/auth/github/logout', { method: 'POST' });
+        } catch (e) {}
+        // Open github.com logout in a new tab; user clicks "Sign out" there.
+        window.open('https://github.com/logout', '_blank', 'noopener');
+        showToast('Click "Sign out" on the new GitHub tab, then come back and sign in', 'info');
+        refreshGithubAuthState();
+    }
+
+    function closeProfileModal() {
+        $('profileModal').classList.remove('show');
+    }
+
+    async function crawlGithub() {
+        const username = $('pf-username').value.trim();
+        if (!username) {
+            showToast('Enter a GitHub username', 'error');
+            return;
+        }
+        const btn = $('pf-crawl');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="sending-spinner"></span> Crawling...';
+        const status = $('pf-status');
+        status.style.display = 'block';
+        const privateBox = $('pf-include-private');
+        const includePrivate = !!(privateBox && privateBox.checked && privateBox.offsetParent !== null);
+        status.textContent = includePrivate
+            ? 'Fetching public + private repos and scanning their codebases for frameworks (this can take 10-20s)...'
+            : 'Fetching public repos and scanning their codebases for frameworks (this can take 10-20s for accounts with many repos)...';
+
+        try {
+            const resp = await fetch('/api/profile/github', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, include_private: includePrivate }),
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || 'crawl failed');
+            state.profileDraft = data;
+            renderProfileDraft();
+            const projCount = (data.projects || []).length;
+            const scanned = data.repos_scanned || projCount;
+            status.textContent = `Scanned ${scanned} repo${scanned === 1 ? '' : 's'}, kept ${projCount}. Edit anything below, then save.`;
+        } catch (e) {
+            status.textContent = '';
+            status.style.display = 'none';
+            showToast(e.message || 'crawl failed', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Crawl';
+        }
+    }
+
+    function renderProfileDraft() {
+        const draft = state.profileDraft;
+        if (!draft) return;
+        $('pf-results').style.display = 'flex';
+        $('pf-save').disabled = false;
+        const list = $('pf-projects');
+        const projects = draft.projects || [];
+        const countEl = $('pf-repos-count');
+        if (countEl) {
+            const scanned = draft.repos_scanned;
+            countEl.textContent = projects.length
+                ? `${projects.length} project${projects.length === 1 ? '' : 's'} kept${scanned ? ` from ${scanned} scanned` : ''}`
+                : '';
+        }
+        if (!projects.length) {
+            list.innerHTML = `<p style="font-size:12px;color:var(--text-muted);">No public projects found. You can still save the stack.</p>`;
+        } else {
+            list.innerHTML = projects.map((p, i) => {
+                const fw = (p.frameworks || []).slice(0, 8);
+                const fwHtml = fw.length
+                    ? `<div class="pf-frameworks">${fw.map(f => `<span class="pf-fw-tag">${esc(f)}</span>`).join('')}</div>`
+                    : '';
+                return `
+                <div class="pf-project-row">
+                    <input type="checkbox" data-idx="${i}" class="pf-include" checked oninput="updateProfilePreview()">
+                    <div>
+                        <div class="pf-name">${esc(p.name)} ${p.language ? `<span style="color:var(--text-muted);font-weight:400;">· ${esc(p.language)}</span>` : ''} ${p.stars ? `<span style="color:var(--text-muted);font-weight:400;">· &#9733; ${p.stars}</span>` : ''}</div>
+                        <input type="text" class="pf-desc-input" data-idx="${i}" value="${esc(p.description || p.name.replace(/[-_]/g, ' '))}" oninput="updateProfilePreview()">
+                        ${fwHtml}
+                    </div>
+                    <a class="pf-meta" href="${esc(p.url)}" target="_blank">repo &#8599;</a>
+                </div>
+                `;
+            }).join('');
+        }
+        updateProfilePreview();
+    }
+
+    function collectProfileFromModal() {
+        const draft = state.profileDraft || {};
+        const includes = [...document.querySelectorAll('#pf-projects .pf-include')];
+        const descs = [...document.querySelectorAll('#pf-projects .pf-desc-input')];
+        const projects = [];
+        const baseProjects = draft.projects || [];
+        includes.forEach((cb, i) => {
+            if (!cb.checked) return;
+            const idx = parseInt(cb.dataset.idx, 10);
+            const base = baseProjects[idx] || {};
+            const desc = descs[i] ? descs[i].value.trim() : (base.description || '');
+            projects.push({ ...base, description: desc });
+        });
+        return {
+            username: ($('pf-username').value || '').trim(),
+            profile_url: draft.profile_url || `https://github.com/${($('pf-username').value || '').trim()}`,
+            projects,
+            stack: draft.stack || [],
+        };
+    }
+
+    function updateProfilePreview() {
+        const built = collectProfileFromModal();
+        // Mirror the server's join logic for an instant preview.
+        const phrases = built.projects.map(p => projectPhrase(p));
+        $('pf-preview-projects').textContent = oxford(phrases.slice(0, 2)) || '(empty)';
+        const interestsEl = $('pf-preview-interests');
+        if (interestsEl) {
+            const interests = (state.profileDraft && state.profileDraft.interests) || [];
+            interestsEl.innerHTML = interests.length
+                ? `<strong style="color:var(--text);">interests detected</strong> → ${interests.slice(0, 5).map(esc).join(', ')}`
+                : '';
+        }
+    }
+
+    function projectPhrase(p) {
+        const desc = (p.description || '').trim().replace(/\.+$/, '');
+        if (desc) {
+            const first = desc.split(/\s+/)[0].toLowerCase();
+            if (['a', 'an', 'the'].includes(first)) return desc;
+            const article = ['a','e','i','o','u'].includes(desc[0].toLowerCase()) ? 'an' : 'a';
+            return `${article} ${desc}`;
+        }
+        const name = (p.name || 'project').replace(/[-_]/g, ' ');
+        return p.language ? `a ${p.language} project (${name})` : `a project called ${name}`;
+    }
+
+    function oxford(items) {
+        items = (items || []).filter(Boolean);
+        if (!items.length) return '';
+        if (items.length === 1) return items[0];
+        if (items.length === 2) return `${items[0]} and ${items[1]}`;
+        return items.slice(0, -1).join(', ') + `, and ${items[items.length - 1]}`;
+    }
+
+    async function saveProfile() {
+        const built = collectProfileFromModal();
+        if (!built.username) {
+            showToast('Crawl a username first', 'error');
+            return;
+        }
+        const btn = $('pf-save');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="sending-spinner"></span> Saving...';
+        try {
+            const resp = await fetch('/api/profile', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(built),
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || 'save failed');
+            state.profile = data;
+            renderProfileButton();
+            showToast('Profile saved — emails will use your projects now', 'success');
+            // Refresh preview if a company is selected.
+            if (state.selectedCompany) renderSelectedCompany(state.selectedCompany);
+            closeProfileModal();
+        } catch (e) {
+            showToast(e.message || 'save failed', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Save profile';
+        }
+    }
+
+    async function clearProfile() {
+        if (!confirm('Clear your saved profile? The template will fall back to generic placeholders.')) return;
+        try {
+            await fetch('/api/profile', { method: 'DELETE' });
+            state.profile = null;
+            state.profileDraft = null;
+            renderProfileButton();
+            $('pf-username').value = '';
+            $('pf-results').style.display = 'none';
+            $('pf-save').disabled = true;
+            $('pf-status').style.display = 'none';
+            showToast('Profile cleared', 'success');
+        } catch (e) {
+            showToast('Failed to clear', 'error');
+        }
+    }
+
+    function addFounderRow(f) {
+        const div = document.createElement('div');
+        div.className = 'founder-edit-row';
+        div.innerHTML = `
+            <input type="text" placeholder="Name" value="${esc(f?.name || '')}">
+            <input type="email" placeholder="email@company.com" value="${esc(f?.email || '')}">
+            <input type="text" placeholder="Title (optional)" value="${esc(f?.title || '')}">
+            <button class="founder-remove" type="button" onclick="this.parentElement.remove()" title="Remove">&times;</button>
+        `;
+        $('cf-founders').appendChild(div);
+    }
+
+
+    async function saveCustomCompany() {
+        const name = $('cf-name').value.trim();
+        if (!name) {
+            showToast('Company name is required', 'error');
+            return;
+        }
+
+        const founders = [...document.querySelectorAll('#cf-founders .founder-edit-row')].map(row => {
+            const ins = row.querySelectorAll('input');
+            return { name: ins[0].value.trim(), email: ins[1].value.trim(), title: ins[2].value.trim() };
+        }).filter(f => f.name);
+
+        const payload = {
+            name,
+            website: $('cf-website').value.trim(),
+            one_liner: $('cf-oneliner').value.trim(),
+            tags: $('cf-tags').value,
+            founders,
+        };
+
+        const btn = $('cf-save');
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        try {
+            const url = state.editingSlug
+                ? `/api/custom-companies/${encodeURIComponent(state.editingSlug)}`
+                : '/api/custom-companies';
+            const method = state.editingSlug ? 'PUT' : 'POST';
+            const resp = await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || 'Save failed');
+
+            await fetchCustomCompanies();
+            closeCustomModal();
+            showToast(state.editingSlug ? 'Company updated' : 'Company added', 'success');
+        } catch (e) {
+            showToast(e.message || 'Save failed', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Save';
+        }
+    }
+
+    async function deleteCustomCompany(slug, e) {
+        if (e) e.stopPropagation();
+        const c = state.customCompanies.find(x => x.slug === slug);
+        if (!confirm(`Remove ${c?.name || 'this company'}?`)) return;
+        try {
+            const resp = await fetch(`/api/custom-companies/${encodeURIComponent(slug)}`, { method: 'DELETE' });
+            if (!resp.ok) throw new Error('Delete failed');
+            if (state.selectedCompany?.slug === slug) {
+                state.selectedCompany = null;
+                $('companyDetail').style.display = 'none';
+                $('foundersSection').style.display = 'none';
+                const ls2 = $('leadersSection'); if (ls2) ls2.style.display = 'none';
+                $('previewSection').style.display = 'none';
+            }
+            await fetchCustomCompanies();
+            showToast('Company removed', 'success');
+        } catch (err) {
+            showToast('Delete failed', 'error');
+        }
+    }
+
+    async function checkAuth() {
+        try {
+            const resp = await fetch('/api/auth-status');
+            state.auth = await resp.json();
+            renderAuth();
+        } catch (e) {
+            console.error('Auth check failed:', e);
+        }
+    }
+
+    function renderAuth() {
+        const area = $('authArea');
+        if (state.auth.logged_in) {
+            area.innerHTML = `
+                <div class="user-badge">
+                    <span class="dot"></span>
+                    ${esc(state.auth.email)}
+                </div>
+                <a href="/auth/logout" class="btn-logout">Sign out</a>
+            `;
+        } else {
+            area.innerHTML = `
+                <a href="/auth/login" class="btn-google">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    Sign in with Google
+                </a>
+            `;
+        }
+        // Re-render founders if a company is selected (button labels change)
+        if (state.selectedCompany) selectCompany(state.selectedCompany.slug);
+    }
+
+    async function fetchStats() {
+        try {
+            const resp = await fetch('/api/stats');
+            state.stats = await resp.json();
+
+            $('statCompanies').textContent = state.stats.total_companies?.toLocaleString() || '0';
+            $('statFounders').textContent = state.stats.total_founders?.toLocaleString() || '0';
+            $('statHiring').textContent = state.stats.hiring_companies?.toLocaleString() || '0';
+            $('tabYcCount').textContent = state.stats.total_companies?.toLocaleString() || '0';
+
+            // Populate batch multi-select
+            state.allBatches = [...(state.stats.batches || [])].reverse();
+            renderBatchDropdown();
+
+            const indSelect = $('filterIndustry');
+            (state.stats.industries || []).forEach(i => {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i;
+                indSelect.appendChild(opt);
+            });
+        } catch (e) {
+            console.error('Failed to fetch stats:', e);
+        }
+    }
+
+    async function fetchCompanies() {
+        const params = new URLSearchParams({
+            page: state.page,
+            per_page: state.perPage,
+            q: $('searchInput').value,
+            batch: [...state.selectedBatches].join(','),
+            industry: $('filterIndustry').value,
+        });
+
+        const misc = $('filterMisc').value;
+        if (misc === 'hiring') params.set('hiring', 'true');
+        if (misc === 'founders') params.set('has_founders', 'true');
+
+        try {
+            const resp = await fetch(`/api/companies?${params}`);
+            const data = await resp.json();
+            state.companies = data.companies;
+            state.total = data.total;
+            state.totalPages = data.total_pages;
+            renderCompanies();
+            renderPagination();
+        } catch (e) {
+            $('companyList').innerHTML = `<div class="empty-state"><h3>Failed to load</h3><p>Run the scraper first or check if data/companies.json exists.</p></div>`;
+        }
+    }
+
+    function renderCompanies() {
+        const list = $('companyList');
+
+        if (!state.companies.length) {
+            list.innerHTML = `<div class="empty-state">
+                <h3>No companies found</h3>
+                <p>Try adjusting your filters, or click "Scrape YC" to fetch company data.</p>
+            </div>`;
+            return;
+        }
+
+        list.innerHTML = state.companies.map(c => {
+            const founderCount = (c.founders || []).length;
+            const emailableCount = (c.founders || []).filter(f => f.email).length;
+            const isActive = state.selectedCompany?.slug === c.slug;
+            const sentCount = (c.founders || []).filter(f => state.sentEmails.has(f.email)).length;
+            const allSent = emailableCount > 0 && sentCount === emailableCount;
+
+            return `<div class="company-card ${isActive ? 'active' : ''}" onclick="selectCompany('${c.slug}')">
+                <div class="company-top">
+                    <img class="company-logo" src="${c.logo && !c.logo.includes('missing') ? c.logo : ''}" alt="" onerror="this.style.display='none'">
+                    <div class="company-info">
+                        <div class="company-name">
+                            ${esc(c.name)}
+                            ${c.is_hiring ? '<span class="badge badge-hiring">hiring</span>' : ''}
+                            ${c.batch ? `<span class="badge badge-batch">${esc(c.batch)}</span>` : ''}
+                            ${sentCount > 0 ? `<span class="sent-indicator">&#10003; ${sentCount} sent</span>` : ''}
+                        </div>
+                        <div class="company-oneliner">${esc(c.one_liner || '')}</div>
+                    </div>
+                    ${emailableCount > 0 ? `<button class="btn-email-all" id="emailall-${esc(c.slug)}" onclick="sendAllEmails('${esc(c.slug)}', event)" title="Email all ${emailableCount} founder${emailableCount > 1 ? 's' : ''}">
+                        ${allSent ? '&#10003; Sent' : `&#9993; All${emailableCount > 1 ? ' (' + emailableCount + ')' : ''}`}
+                    </button>` : ''}
+                </div>
+                <div class="company-meta">
+                    ${founderCount ? `<span class="company-tag">${founderCount} founder${founderCount > 1 ? 's' : ''}</span>` : '<span class="company-tag" style="color:var(--text-muted)">no founders scraped</span>'}
+                    ${c.domain ? `<span class="company-tag">${esc(c.domain)}</span>` : ''}
+                    ${(c.tags || []).slice(0, 2).map(t => `<span class="company-tag">${esc(t)}</span>`).join('')}
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function selectCompany(slug) {
+        const company = state.companies.find(c => c.slug === slug)
+            || state.customCompanies.find(c => c.slug === slug);
+        if (!company) return;
+        state.selectedCompany = company;
+        refreshActiveList();
+        renderSelectedCompany(company);
+    }
+
+    function refreshActiveList() {
+        if (state.currentTab === 'yc') renderCompanies();
+        else renderMyCompanies();
+    }
+
+    async function updatePreview(founderName, founderEmail) {
+        if (!state.selectedCompany) {
+            $('previewSection').style.display = 'none';
+            state.previewTarget = null;
+            return;
+        }
+
+        const founders = state.selectedCompany.founders || [];
+        const fallback = founders[0] || {};
+        const name = founderName || fallback.name || 'Founder';
+        const email = (founderEmail !== undefined ? founderEmail : fallback.email) || '';
+        const slug = state.selectedCompany.slug;
+
+        state.previewTarget = { slug, email, name };
+        $('previewSection').style.display = 'block';
+        renderPreviewTabs();
+        renderPreviewTarget();
+
+        const renderedOverride = getRenderedOverride(slug, name);
+        if (renderedOverride !== null) {
+            // Saved company-wide override exists — display with this recipient's
+            // first name substituted in. {name} stays as a placeholder in storage.
+            $('previewText').value = renderedOverride;
+            state.previewSavedText = renderedOverride;
+            setPreviewState('saved');
+            return;
+        }
+
+        // No override — fetch the template-filled preview.
+        try {
+            const template = $('templateInput').value;
+            const resp = await fetch('/api/preview-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    template,
+                    founder_name: name,
+                    company_slug: slug,
+                }),
+            });
+            const data = await resp.json();
+            // Bail if the user already switched targets while we were waiting.
+            if (!state.previewTarget || state.previewTarget.slug !== slug || state.previewTarget.email !== email) return;
+            $('previewText').value = data.preview;
+            state.previewSavedText = '';
+            setPreviewState('live');
+        } catch (e) {
+            console.error('Preview failed:', e);
+        }
+    }
+
+    // Per-recipient tabs and target line are intentionally suppressed —
+    // edits are now company-wide, so picking a recipient to "edit for" is
+    // misleading. Preview always renders against the first founder for
+    // {name} substitution; the saved body keeps {name} as a placeholder.
+    function renderPreviewTabs() {
+        $('previewTabs').innerHTML = '';
+    }
+
+    function renderPreviewTarget() {
+        $('previewTarget').innerHTML = '';
+    }
+
+    function switchPreviewTarget(name, email) {
+        // If current preview has unsaved changes, warn before switching away.
+        if ($('previewStatus').dataset.state === 'dirty') {
+            if (!confirm('You have unsaved changes in the current preview. Discard them?')) return;
+        }
+        updatePreview(name, email);
+    }
+
+    function setPreviewState(s) {
+        const status = $('previewStatus');
+        const dot = status.querySelector('.preview-status-dot');
+        const text = status.querySelector('.preview-status-text');
+        const ta = $('previewText');
+        const saveBtn = $('previewSaveBtn');
+        const resetBtn = $('previewResetBtn');
+        status.dataset.state = s;
+        ta.dataset.state = s;
+        if (s === 'saved') {
+            text.textContent = 'Saved override — applies to every recipient at this company';
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saved';
+            resetBtn.style.display = '';
+        } else if (s === 'dirty') {
+            text.textContent = 'Unsaved changes — Save will apply to all recipients at this company';
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Save';
+            resetBtn.style.display = '';
+        } else {
+            text.textContent = 'Live preview from template — edits not yet saved';
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Save';
+            const t = state.previewTarget;
+            resetBtn.style.display = (t && getOverride(t.slug) !== null) ? '' : 'none';
+        }
+    }
+
+    function onPreviewEdited() {
+        const t = state.previewTarget;
+        if (!t) return;
+        const current = $('previewText').value;
+        const rendered = getRenderedOverride(t.slug, t.name);
+        if (rendered !== null && current === rendered) {
+            setPreviewState('saved');
+        } else {
+            setPreviewState('dirty');
+        }
+    }
+
+    function savePreviewOverride() {
+        const t = state.previewTarget;
+        if (!t) return;
+        // Re-tokenize the current target's first name back into {name} so the
+        // saved body re-personalizes for every other recipient at this company.
+        let body = $('previewText').value;
+        const fn = _firstName(t.name);
+        if (fn) {
+            const re = new RegExp(_escapeRegex(fn), 'g');
+            body = body.replace(re, '{name}');
+        }
+        setOverride(t.slug, body);
+        state.previewSavedText = $('previewText').value;
+        setPreviewState('saved');
+        renderPreviewTabs();
+        showToast('Saved — this version will be sent to every recipient at this company', 'success');
+    }
+
+    function resetPreviewOverride() {
+        const t = state.previewTarget;
+        if (!t) return;
+        if (!confirm('Discard the saved override (for every recipient at this company) and re-fill from the current template?')) return;
+        deleteOverride(t.slug);
+        state.previewSavedText = '';
+        renderPreviewTabs();
+        updatePreview(t.name, t.email);
+        showToast('Override cleared — back to live template', 'success');
+    }
+
+    async function sendEmail(email, founderName, companySlug) {
+        const template = $('templateInput').value;
+        const subject = $('subjectInput').value;
+        const bodyOverride = getOverride(companySlug);
+
+        // If the user is currently editing this exact recipient and has unsaved
+        // changes, warn — what's in the textarea is NOT what we're about to send.
+        const t = state.previewTarget;
+        if (t && t.slug === companySlug && (t.email || '') === (email || '')
+            && $('previewStatus').dataset.state === 'dirty') {
+            if (!confirm('Preview has unsaved edits that won\'t be sent. Send the previously-saved version (or template if none)?')) return;
+        }
+
+        // If logged in with Google, send via Gmail API directly
+        if (state.auth.logged_in) {
+            const btnId = 'send-' + email.replace(/[@.]/g, '_');
+            const btn = document.getElementById(btnId);
+            if (btn) { btn.disabled = true; btn.innerHTML = '<span class="sending-spinner"></span> Sending...'; }
+
+            try {
+                const resp = await fetch('/api/gmail-send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        template,
+                        founder_name: founderName,
+                        founder_email: email,
+                        company_slug: companySlug,
+                        subject,
+                        body_override: bodyOverride || '',
+                    }),
+                });
+                const data = await resp.json();
+
+                if (resp.ok && data.success) {
+                    state.sentEmails.add(email);
+                    localStorage.setItem('sentEmails', JSON.stringify([...state.sentEmails]));
+                    refreshActiveList();
+                    updateBulkBar();
+                    if (state.selectedCompany?.slug === companySlug) selectCompany(companySlug);
+                    showToast(`Sent to ${founderName} via Gmail`, 'success');
+                } else if (resp.status === 401) {
+                    state.auth = { logged_in: false };
+                    renderAuth();
+                    showToast('Session expired — please sign in again', 'error');
+                } else {
+                    showToast(data.error || 'Send failed', 'error');
+                    if (btn) { btn.disabled = false; btn.innerHTML = '&#9993; Gmail'; }
+                }
+            } catch (e) {
+                showToast('Network error sending email', 'error');
+                if (btn) { btn.disabled = false; btn.innerHTML = '&#9993; Gmail'; }
+            }
+            return;
+        }
+
+        // Fallback: open mailto link
+        try {
+            const resp = await fetch('/api/generate-mailto', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    template,
+                    founder_name: founderName,
+                    founder_email: email,
+                    company_slug: companySlug,
+                    subject,
+                    body_override: bodyOverride || '',
+                }),
+            });
+            const data = await resp.json();
+            window.open(data.mailto, '_blank');
+
+            state.sentEmails.add(email);
+            localStorage.setItem('sentEmails', JSON.stringify([...state.sentEmails]));
+            refreshActiveList();
+            if (state.selectedCompany?.slug === companySlug) selectCompany(companySlug);
+            showToast(`Email opened for ${founderName}`, 'success');
+        } catch (e) {
+            showToast('Failed to generate email', 'error');
+        }
+    }
+
+    function copyEmail(email) {
+        navigator.clipboard.writeText(email).then(() => showToast(`Copied ${email}`, 'success'));
+    }
+
+    function renderPagination() {
+        const el = $('pagination');
+        if (state.totalPages <= 1) {
+            el.innerHTML = `<span class="page-info">${state.total} results</span>`;
+            return;
+        }
+
+        el.innerHTML = `
+            <button class="btn btn-ghost btn-tiny" onclick="goPage(${state.page - 1})" ${state.page <= 1 ? 'disabled' : ''}>&#8592; Prev</button>
+            <span class="page-info">${state.page} / ${state.totalPages} (${state.total} total)</span>
+            <button class="btn btn-ghost btn-tiny" onclick="goPage(${state.page + 1})" ${state.page >= state.totalPages ? 'disabled' : ''}>Next &#8594;</button>
+        `;
+    }
+
+    function goPage(p) {
+        if (p < 1 || p > state.totalPages) return;
+        state.page = p;
+        fetchCompanies();
+        $('companyList').scrollTop = 0;
+    }
+
+    async function triggerScrape() {
+        const limit = prompt('How many companies to scrape? (blank = all, may take a while)', '100');
+        if (limit === null) return;
+
+        showToast('Scraping started... this runs in the background.', 'success');
+
+        try {
+            await fetch('/api/scrape', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ limit: limit ? parseInt(limit) : null }),
+            });
+        } catch (e) {
+            showToast('Failed to start scraper', 'error');
+        }
+    }
+
+    function showToast(msg, type = '') {
+        const el = $('toast');
+        el.textContent = msg;
+        el.className = `toast show ${type}`;
+        setTimeout(() => el.className = 'toast', 3000);
+    }
+
+    function esc(str) {
+        const div = document.createElement('div');
+        div.textContent = str || '';
+        return div.innerHTML;
+    }
+
+    // ---- Batch multi-select (grouped by year) ----
+
+    function batchYear(b) {
+        const m = b.match(/\d{4}/);
+        return m ? m[0] : b;
+    }
+
+    function uniqueYears() {
+        return [...new Set(state.allBatches.map(batchYear))];
+    }
+
+    function batchesForYear(year) {
+        return state.allBatches.filter(b => batchYear(b) === year);
+    }
+
+    function toggleBatchDropdown(e) {
+        e.stopPropagation();
+        const dd = $('batchDropdown');
+        dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function renderBatchDropdown() {
+        const dd = $('batchDropdown');
+        const noneSelected = state.selectedBatches.size === 0;
+        const years = uniqueYears();
+        dd.innerHTML = `<div class="batch-option ${noneSelected ? 'selected' : ''}" onclick="clearBatches(event)">
+            <input type="checkbox" ${noneSelected ? 'checked' : ''}>
+            <span>All Years</span>
+        </div>` + years.map(year => {
+            const yb = batchesForYear(year);
+            const allSel = yb.every(b => state.selectedBatches.has(b));
+            const anySel = yb.some(b => state.selectedBatches.has(b));
+            return `<div class="batch-option ${anySel ? 'selected' : ''}" onclick="toggleYear('${year}', event)">
+                <input type="checkbox" ${allSel ? 'checked' : ''} style="${anySel && !allSel ? 'opacity:0.5' : ''}">
+                <span>${esc(year)}</span>
+            </div>`;
+        }).join('');
+    }
+
+    function toggleYear(year, e) {
+        e.stopPropagation();
+        const yb = batchesForYear(year);
+        const allSel = yb.every(b => state.selectedBatches.has(b));
+        if (allSel) {
+            yb.forEach(b => state.selectedBatches.delete(b));
+        } else {
+            yb.forEach(b => state.selectedBatches.add(b));
+        }
+        updateBatchBtn();
+        renderBatchDropdown();
+        state.page = 1;
+        fetchCompanies();
+    }
+
+    function clearBatches(e) {
+        e.stopPropagation();
+        state.selectedBatches.clear();
+        updateBatchBtn();
+        renderBatchDropdown();
+        state.page = 1;
+        fetchCompanies();
+    }
+
+    function updateBatchBtn() {
+        const selYears = uniqueYears().filter(y => batchesForYear(y).some(b => state.selectedBatches.has(b)));
+        if (selYears.length === 0) {
+            $('batchLabel').textContent = 'All Years';
+        } else if (selYears.length === 1) {
+            $('batchLabel').textContent = selYears[0];
+        } else {
+            $('batchLabel').textContent = `${selYears.length} years`;
+        }
+        $('batchBtn').classList.toggle('active', state.selectedBatches.size > 0);
+    }
+
+    // ---- Email All ----
+
+    async function sendAllEmails(slug, event) {
+        event.stopPropagation();
+        const company = state.companies.find(c => c.slug === slug)
+            || state.customCompanies.find(c => c.slug === slug);
+        if (!company) return;
+
+        const allEmailable = (company.founders || []).filter(f => f.email);
+        const founders = allEmailable.filter(f => !state.sentEmails.has(f.email));
+
+        if (!allEmailable.length) {
+            showToast('No emails found for this company', 'error');
+            return;
+        }
+        if (!founders.length) {
+            showToast('Already sent to everyone at this company', 'error');
+            return;
+        }
+
+        if (!state.auth.logged_in) {
+            showToast('Sign in with Google to use Email All', 'error');
+            return;
+        }
+
+        const btn = document.getElementById('emailall-' + slug);
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+
+        const template = $('templateInput').value;
+        const subject = $('subjectInput').value;
+        let sent = 0;
+
+        for (const founder of founders) {
+            try {
+                const resp = await fetch('/api/gmail-send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        template,
+                        founder_name: founder.name,
+                        founder_email: founder.email,
+                        company_slug: slug,
+                        subject,
+                    }),
+                });
+                const data = await resp.json();
+                if (resp.ok && data.success) {
+                    state.sentEmails.add(founder.email);
+                    sent++;
+                } else if (resp.status === 401) {
+                    state.auth = { logged_in: false };
+                    renderAuth();
+                    showToast('Session expired — please sign in again', 'error');
+                    break;
+                }
+            } catch (e) {
+                console.error('Failed to send to', founder.email, e);
+            }
+        }
+
+        localStorage.setItem('sentEmails', JSON.stringify([...state.sentEmails]));
+        refreshActiveList();
+        if (state.selectedCompany?.slug === slug) selectCompany(slug);
+        showToast(`Sent ${sent}/${founders.length} email${founders.length > 1 ? 's' : ''} for ${company.name}`, sent > 0 ? 'success' : 'error');
+    }
+    </script>
+</body>
+</html>
